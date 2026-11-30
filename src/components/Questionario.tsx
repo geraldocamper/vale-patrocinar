@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   calcularValuation,
-  METODOLOGIA_V2,
+  METODOLOGIA_ATUAL,
   NOME_CATEGORIA,
   taxaEngajamento,
   type Categoria,
@@ -26,7 +26,7 @@ const ORDEM: Categoria[] = [
   "endomarketing",
   "propriedades",
 ];
-const CHAVE = "vale-patrocinar:respostas-v2";
+const CHAVE = "vale-patrocinar:respostas";
 
 export function Questionario({ exemplos }: { exemplos: Pick<CasoExemplo, "slug" | "sigla" | "respostas">[] }) {
   const [respostas, setRespostas] = useState<Respostas>({});
@@ -42,10 +42,10 @@ export function Questionario({ exemplos }: { exemplos: Pick<CasoExemplo, "slug" 
     localStorage.setItem(CHAVE, JSON.stringify(respostas));
   }, [respostas]);
 
-  const resultado = useMemo(() => calcularValuation(METODOLOGIA_V2, respostas), [respostas]);
+  const resultado = useMemo(() => calcularValuation(METODOLOGIA_ATUAL, respostas), [respostas]);
   const porCategoria = useMemo(() => {
     const g = new Map<Categoria, Pergunta[]>();
-    for (const p of METODOLOGIA_V2.perguntas) g.set(p.categoria, [...(g.get(p.categoria) ?? []), p]);
+    for (const p of METODOLOGIA_ATUAL.perguntas.filter((q) => !q.inativa)) g.set(p.categoria, [...(g.get(p.categoria) ?? []), p]);
     return g;
   }, []);
   const respondidas = (c: Categoria) =>
@@ -102,7 +102,14 @@ export function Questionario({ exemplos }: { exemplos: Pick<CasoExemplo, "slug" 
           <div className="text-xs uppercase text-neutral-500">Valor justo parcial</div>
           <div className="text-xl font-semibold tabular-nums">{reais(resultado.valorJusto)}</div>
         </div>
-        <div className="text-sm text-neutral-500">Índice Geral {percentual(resultado.indices.geral)}</div>
+        <div className="text-sm text-neutral-500">
+          Índice Geral {percentual(resultado.indices.geral)}
+          {resultado.alertas.length > 0 && (
+            <span className="ml-3 text-amber-700 dark:text-amber-400">
+              {resultado.alertas.length} {resultado.alertas.length === 1 ? "resposta a conferir" : "respostas a conferir"}
+            </span>
+          )}
+        </div>
         <button
           onClick={() => setVerRelatorio((v) => !v)}
           className="ml-auto rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white hover:bg-emerald-700"
@@ -113,7 +120,7 @@ export function Questionario({ exemplos }: { exemplos: Pick<CasoExemplo, "slug" 
 
       {verRelatorio && (
         <div className="rounded-2xl border border-neutral-200 p-6 dark:border-neutral-800">
-          <Relatorio resultado={resultado} titulo="Seu valuation" />
+          <Relatorio resultado={resultado} titulo={`Seu valuation (metodologia ${resultado.versao})`} />
         </div>
       )}
     </div>
@@ -148,7 +155,7 @@ function Questao({
     "mt-2 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900";
 
   if (p.regra.tipo === "engajamento") {
-    const t = taxaEngajamento(METODOLOGIA_V2, p.codigo, respostas);
+    const t = taxaEngajamento(METODOLOGIA_ATUAL, p.codigo, respostas);
     return (
       <div>
         {rotulo}

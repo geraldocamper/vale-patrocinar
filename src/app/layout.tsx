@@ -26,14 +26,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/empresa" className="hover:text-emerald-600">
               Sou empresa
             </Link>
-            <Link href="/casos" className="ml-auto hover:text-emerald-600">
+            <Link href="/metodologia" className="ml-auto hover:text-emerald-600">
+              Metodologia
+            </Link>
+            <Link href="/casos" className="hover:text-emerald-600">
               Casos
             </Link>
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>
         <footer className="border-t border-neutral-200 py-6 text-center text-xs text-neutral-500 dark:border-neutral-800">
-          Protótipo · metodologia Vale Patrocinar v2.0
+          Protótipo · metodologia Vale Patrocinar v2.1
         </footer>
       </body>
     </html>

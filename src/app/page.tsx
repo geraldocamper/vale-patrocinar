@@ -41,7 +41,8 @@ export default function Inicio() {
       </section>
 
       <p className="text-sm text-neutral-500">
-        Quer ver um resultado pronto?{" "}
+        Entenda <Link href="/metodologia" className="underline">a metodologia e suas fontes</Link>. Quer ver um resultado
+        pronto?{" "}
         <Link href="/casos" className="underline">
           Veja os casos de confederações brasileiras
         </Link>

@@ -57,7 +57,9 @@ export type Regra =
   /** Pontos: 0 se taxa < limites[0]; 1 se ≤ limites[1]; 2 acima. Padrão [0,5 %; 1 %]. */
   | { tipo: "engajamento"; limites?: [number, number] }
   | { tipo: "direto" }
-  | { tipo: "faixas"; faixas: [number, number][] };
+  | { tipo: "faixas"; faixas: [number, number][] }
+  /** Escala de min a max, convertida linearmente em 0 a pontos (o mínimo vale zero). */
+  | { tipo: "escala"; min: number; max: number; pontos: number };
 
 export interface ParametroIdvp {
   /** Preço unitário de referência (R$ por pessoa, por ação ou fração do R$). */
@@ -80,6 +82,13 @@ export interface Pergunta {
   regra: Regra;
   unidade?: Unidade;
   idvp?: ParametroIdvp;
+  /**
+   * A resposta é um subconjunto da resposta de outra pergunta: a quantidade é
+   * limitada por ela, e as pessoas não são contadas de novo.
+   */
+  subconjuntoDe?: string;
+  /** Fora do questionário e do cálculo nesta versão (mantida para histórico). */
+  inativa?: boolean;
 }
 
 export type Resposta = string | number | null | undefined;
@@ -132,13 +141,61 @@ export interface Metodologia {
    * "v2" = base·s + base·3·I_geral ÷ s (planilha); "proporcional" = base·3·I_geral·s.
    */
   formulaPD?: "v2" | "proporcional";
+  /** Multiplicador do índice Geral no preço ajustado (padrão 3). */
+  multiplicadorIndiceGeral?: number;
+  /**
+   * Correção monetária acumulada dos preços em pessoas e ações desde
+   * `dataPrecos` (ex.: IPCA). 1 = sem correção. Não se aplica a preços em
+   * fração de R$ (licenciamento, retorno de mídia).
+   */
+  correcaoPrecos?: number;
+  dataPrecos?: string;
+  /**
+   * Separação entre pessoas alcançadas (únicas, na medida do possível) e
+   * impactos (todos os contatos). Sem isto, todo item em pessoas conta como
+   * pessoa, como na v2.0.
+   */
+  alcance?: {
+    /** Itens que contam como pessoas. */
+    pessoas: string[];
+    /** Grupos em que só o maior valor conta (ex.: seguidores de várias redes). */
+    maiorEntre: string[][];
+  };
+  /** Cotas com percentuais interpolados dentro de cada faixa (preço contínuo). */
+  cotasContinuas?: boolean;
+  /** Regras de consistência das respostas. */
+  validacao?: {
+    /** Alerta quando a taxa de engajamento passa de N vezes a mediana de mercado. */
+    engajamentoMaximoVezesMediana: number;
+    /** Alerta quando um único item responde por mais desta fração do valor justo. */
+    pesoMaximoItem: number;
+    /** Pares [pergunta Sim/Não, quantidade] que precisam ser coerentes. */
+    coerencia: [string, string][];
+  };
+}
+
+export interface Alerta {
+  codigo?: string;
+  nivel: "atencao" | "info";
+  mensagem: string;
+}
+
+export interface Contribuicao {
+  codigo: string;
+  fator: Fator;
+  quantidade: number;
+  precoUnitario: number;
+  /** Valor do item já com o prêmio do índice do fator. */
+  valor: number;
 }
 
 export interface ResultadoFator {
   fator: Fator;
   nome: string;
   indice: number;
+  /** Pessoas alcançadas no fator (na v2.0, igual a impactos). */
   pessoas: number;
+  impactos: number;
   reais: number;
   acoes: number;
   valor: number;
@@ -162,11 +219,22 @@ export interface Resultado {
   fatores: ResultadoFator[];
   bonusPD: number;
   valorJusto: number;
+  /** Pessoas alcançadas. Na v2.0 é a soma de todos os itens em pessoas (= impactos). */
   pessoas: number;
+  /** Todos os contatos: pessoas, engajamentos, visualizações, audiências. */
+  impactos: number;
+  /** Se a metodologia separa pessoas de impactos (v2.1 em diante). */
+  alcanceSeparado: boolean;
+  /** Valor justo ÷ pessoas alcançadas. */
   custoPerCapita: number;
+  /** Custo por mil impactos. */
+  cpm: number;
   faixa: string;
   cotas: ResultadoCota[];
   /** Os 3 fatores de maior valor: o posicionamento recomendado. */
   destaques: Fator[];
   valorLeiIncentivo: number;
+  /** Memória de cálculo: cada item tangível com valor, do maior para o menor. */
+  contribuicoes: Contribuicao[];
+  alertas: Alerta[];
 }

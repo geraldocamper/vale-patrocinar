@@ -1,4 +1,4 @@
-import { METODOLOGIA_V2, OPCOES_V2, type Pergunta } from "@/motor";
+import { METODOLOGIA_ATUAL, OPCOES_V2, type Pergunta } from "@/motor";
 
 /** Listas de opções (aba Lista da planilha) usadas por perguntas de texto. */
 const LISTA_POR_CODIGO: Record<string, string> = {
@@ -30,13 +30,20 @@ export function campoDa(p: Pergunta): Campo {
     case "simNao":
       return { tipo: "opcoes", opcoes: ["Sim", "Não"] };
     case "tabela":
-      return { tipo: "opcoes", opcoes: Object.keys(METODOLOGIA_V2.tabelas[p.regra.tabela] ?? {}) };
+      return { tipo: "opcoes", opcoes: Object.keys(METODOLOGIA_ATUAL.tabelas[p.regra.tabela] ?? {}) };
     case "preenchido":
       return { tipo: "texto", longo: /DESCRI|DESCREVA/.test(p.texto) };
+    case "escala":
+    case "direto":
+      return { tipo: "opcoes", opcoes: ["1", "2", "3", "4"] };
     default:
       return { tipo: "numero" };
   }
 }
+
+/** Texto de uma pergunta pelo código (metodologia atual). */
+export const textoDa = (codigo: string) =>
+  frase(METODOLOGIA_ATUAL.perguntas.find((p) => p.codigo === codigo)?.texto ?? codigo);
 
 /** Texto da pergunta em caixa de frase (a planilha guarda tudo em maiúsculas). */
 export function frase(texto: string): string {

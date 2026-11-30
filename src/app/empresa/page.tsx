@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { calcularValuation, METODOLOGIA_V2 } from "@/motor";
 import { Matching } from "@/components/Matching";
-import { CASOS } from "@/lib/casos";
+import { CASOS, valuationEntregue } from "@/lib/casos";
 
 export const metadata: Metadata = { title: "Para empresas" };
 
@@ -9,7 +8,7 @@ export default function Empresa() {
   const propriedades = CASOS.map((c) => ({
     slug: c.slug,
     entidade: c.entidade,
-    resultado: calcularValuation(METODOLOGIA_V2, c.respostas),
+    resultado: valuationEntregue(c),
   }));
   return (
     <div className="space-y-6">

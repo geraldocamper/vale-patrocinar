@@ -27,13 +27,30 @@ Implementação: `src/motor/`. Testes de regressão: `tests/` (5 planilhas reais
    (2.04.01) na contagem de pessoas, como alcance indireto. Constante `MORADORES_POR_DOMICILIO`;
    atualizar a cada Censo.
 
-## Revisão proposta (aguardando decisão)
+## Metodologia v2.1 (aprovada em 30/11/2026)
 
-Documento completo: https://claude.ai/artifact/WPUvdYo1duv2v4RkVYyBH5. Parâmetros já disponíveis no
-motor, desligados por padrão:
+Vale para novos valuations (`METODOLOGIA_ATUAL`, `src/motor/metodologia-v2-1.ts`). Os valuations
+entregues seguem na v2.0, e o sistema mostra o valor entregue mais o recálculo pela v2.1.
+Revisão completa: https://claude.ai/artifact/WPUvdYo1duv2v4RkVYyBH5
 
-- `formulaPD: "proporcional"` → bônus de P&D = 72.000 × 3 × I_geral × s (hoje divide por s).
-- `regra.limites` nas perguntas de engajamento → limiares por rede (medianas Rival IQ 2025).
+| Ponto | v2.1 |
+|---|---|
+| Bônus de P&D | 72.000 × 3 × I_geral × s (`formulaPD: "proporcional"`) |
+| Público presente | 2.03.04 conta as pessoas; 2.05.07 vira "desse público, quantos em eventos com venda ou ativação", limitado a 2.03.04 e não recontado (`subconjuntoDe`) |
+| Pessoas × impactos | `alcance`: pessoas contadas uma vez (seguidores: a maior base); impactos = todos os contatos; custo por pessoa e CPM |
+| Engajamento | limiares por rede = mediana e 2 × mediana (Rival IQ 2025): X 0,015 %, Facebook 0,046 %, Instagram 0,36 %, TikTok 1,73 % |
+| Retorno de mídia (AVE) | 2.08.17 inativa; nova 2.08.20 (audiência das reportagens, R$ 0,05 × 3 × I_geral) |
+| Cotas | percentuais interpolados dentro da faixa (`cotasContinuas`) |
+| Pontuação | 2.04.07 = 4 pts; 2.04.08/09 escala 1–4 → 0–4 pts; posts sem valor; site × 3 × I_geral |
+| Qualidade dos dados | alertas: engajamento > 10 × mediana, item > 40 % do valor, Sim/Não incoerente com quantidade, parte maior que o todo |
+| Preços | `correcaoPrecos` (IPCA acumulado desde `dataPrecos` = 2025-07), hoje 1 |
+
+Valores de referência da v2.1 (`tests/metodologia-v2-1.test.ts`): CBTM 2026 R$ 6.097.421 (−0,9 %),
+CBCricket R$ 5.809.912 (−6,8 %), CBFA R$ 623.933 (−58,6 %, respostas conflitantes de público),
+CBBS R$ 892.227 (−3,9 %), CBSquash R$ 265.028 (+9,6 %).
+
+Próximos passos: recalibração anual dos preços com fontes primárias; teste do multiplicador 3 e dos
+pesos por preços hedônicos contra contratos reais; comprovação das respostas de maior peso.
 
 ## Referências
 
