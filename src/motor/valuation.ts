@@ -69,8 +69,9 @@ export function pontuar(m: Metodologia, p: Pergunta, respostas: Respostas): numb
     }
     case "engajamento": {
       const t = taxaEngajamento(m, p.codigo, respostas);
-      if (t < 0.005) return 0;
-      if (t <= 0.01) return 1;
+      const [l1, l2] = regra.limites ?? [0.005, 0.01];
+      if (t < l1) return 0;
+      if (t <= l2) return 1;
       return 2;
     }
     case "faixas": {
@@ -158,7 +159,12 @@ export function calcularValuation(m: Metodologia, respostas: Respostas): Resulta
     maximoPD += m.perguntas.find((p) => p.codigo === c)?.maximo ?? 0;
   }
   const s = maximoPD ? pontosPD / maximoPD : 0;
-  const bonusPD = s > 0 ? m.baseBonusPD * s + (m.baseBonusPD * 3 * iGeral) / s : 0;
+  const bonusPD =
+    s <= 0
+      ? 0
+      : m.formulaPD === "proporcional"
+        ? m.baseBonusPD * 3 * iGeral * s
+        : m.baseBonusPD * s + (m.baseBonusPD * 3 * iGeral) / s;
 
   const valorJusto = fatores.reduce((a, f) => a + f.valor, 0) + bonusPD;
   const pessoas = fatores.reduce((a, f) => a + f.pessoas, 0);

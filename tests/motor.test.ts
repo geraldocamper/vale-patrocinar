@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { calcularValuation, METODOLOGIA_V2, numero, type Fator, type Metodologia, type Respostas } from "../src/motor";
+import { calcularValuation, METODOLOGIA_V2, MORADORES_POR_DOMICILIO, numero, type Fator, type Metodologia, type Respostas } from "../src/motor";
 
 /**
  * Testes de regressão: cada caso é uma planilha real de valuation v2.0
@@ -130,5 +130,21 @@ describe("numero", () => {
     expect(numero("0.5")).toBe(0.5);
     expect(numero("0.125")).toBe(0.125);
     expect(numero("")).toBe(0);
+  });
+});
+
+describe("regras corrigidas (decisão de 2026-11-30)", () => {
+  const cbtm = casos.find((c) => c.case === "cbtm-2026")!;
+
+  it("aplica o bônus de lei de incentivo pela pergunta 2.01.27 na CBTM 2026", () => {
+    const r = calcularValuation(METODOLOGIA_V2, cbtm.answers);
+    expect(r.valorJusto).toBeCloseTo(6_155_850.09, 1);
+    expect(r.valorJusto).toBeGreaterThan(cbtm.expected.valorJusto);
+  });
+
+  it("multiplica crianças em contraturno pelos moradores por domicílio (Censo 2022)", () => {
+    expect(MORADORES_POR_DOMICILIO).toBe(2.79);
+    const r = calcularValuation(METODOLOGIA_V2, { "2.04.01": 100 });
+    expect(r.fatores.find((f) => f.fator === "esg")!.pessoas).toBeCloseTo(279, 9);
   });
 });

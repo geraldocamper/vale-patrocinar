@@ -5,6 +5,12 @@ import cotas from "./dados/cotas-v2.json";
 import type { FaixaCotas, Metodologia, Pergunta } from "./tipos";
 
 /**
+ * Média de moradores por domicílio no Brasil, IBGE, Censo Demográfico 2022
+ * (3,3 em 2010). Atualizar a cada novo Censo.
+ */
+export const MORADORES_POR_DOMICILIO = 2.79;
+
+/**
  * Metodologia v2.0, extraída das planilhas
  * "Vale Patrocinar 2.0 – Detentor de Direitos Esportivos" (2025) e BD_VP.xlsx
  * (abas 02_lista, 03_idvp, 06_score_modalidades).
@@ -24,6 +30,8 @@ export const METODOLOGIA_V2: Metodologia = {
     "2.06.29": ["2.06.27", "2.06.25", "2.06.26"],
   },
   gatilhoLeiIncentivo: { codigo: "2.01.27", modo: "simNao" },
+  // Cada criança em contraturno alcança indiretamente a sua família.
+  multiplicadorPessoas: { "2.04.01": MORADORES_POR_DOMICILIO },
 };
 
 export const OPCOES_V2 = listas.opcoes as Record<string, string[]>;

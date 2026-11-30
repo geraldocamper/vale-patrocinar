@@ -387,6 +387,7 @@
    "codigo": "2.01.19",
    "modo": "pontuacao"
   },
-  "motivo": "Na planilha CBTM 2026 a fórmula do acréscimo de lei de incentivo aponta para a linha da pergunta 2.01.19 (equipe multidisciplinar), por deslocamento do pivô. Nas demais planilhas aponta para 2.01.27/2.01.28."
+  "multiplicadorPessoas": {},
+  "motivo": "A planilha CBTM 2026 apontava o bônus de lei de incentivo para a linha de 2.01.19 (erro material, confirmado em 2026-11-30) e não aplicava o fator 2,79. O teste reproduz a planilha; o valor corrigido é verificado à parte."
  }
 }

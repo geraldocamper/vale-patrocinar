@@ -18,29 +18,28 @@ Implementação: `src/motor/`. Testes de regressão: `tests/` (5 planilhas reais
 
 %bônus = 20 % (ingressos, público, sócios, transmissão em streaming) ou 50 % (ESG, TV aberta e fechada).
 
-## Divergências entre planilhas (decisão pendente)
+## Decisões de 30/11/2026
 
-1. **Gatilho do bônus de lei de incentivo.** Em CBBS, CBCricket, CBFA e CBSquash a fórmula aponta
-   para a resposta "É possível deduzir imposto?" (2.01.27) ou para a lei escolhida (2.01.28).
-   Na CBTM 2026 aponta, por deslocamento da tabela dinâmica, para 2.01.19 (equipe multidisciplinar).
-   O motor usa 2.01.27 = "Sim". Efeito na CBTM: R$ 6.078.352 (planilha) → R$ 6.155.850 (motor).
-   O teste reproduz o valor da planilha aplicando o ajuste só àquele caso (`ajustesPlanilha`).
-2. **Multiplicador 2,79.** As planilhas de out/2025 multiplicam 2.04.01 (crianças em contraturno)
-   por 2,79 apenas na contagem de pessoas. O número coincide com a média de moradores por domicílio
-   do Censo 2022 (IBGE). Parâmetro `multiplicadorPessoas`, desligado por padrão.
+1. **Bônus de lei de incentivo** acionado por 2.01.27 = "Sim". A planilha CBTM 2026 apontava,
+   por erro material, para 2.01.19. Valor corrigido da CBTM: R$ 6.155.850 (planilha: R$ 6.078.352).
+   O teste de regressão reproduz a planilha com `ajustesPlanilha` e verifica o valor corrigido à parte.
+2. **Fator 2,79** (moradores por domicílio, IBGE, Censo 2022) aplicado às crianças em contraturno
+   (2.04.01) na contagem de pessoas, como alcance indireto. Constante `MORADORES_POR_DOMICILIO`;
+   atualizar a cada Censo.
 
-## Pontos a revisar (não alterados, para preservar a comparabilidade)
+## Revisão proposta (aguardando decisão)
 
-- O bônus de P&D divide por *s*: quanto menor a abertura para P&D, maior a segunda parcela.
-  Para s = 1/15 ela é 15 vezes maior que para s = 1. Provável inversão.
-- 2.04.07 vale 5 pontos, mas o máximo declarado na planilha é 4.
-- Visitantes do site (R$ 0,50) e posts (R$ 1) não recebem o multiplicador 3 × I_geral.
-- Os preços de referência (aba 03_idvp) misturam fontes primárias e blogs; recomenda-se calibrar
-  com dados de mercado auditáveis antes de uso comercial.
+Documento completo: https://claude.ai/artifact/WPUvdYo1duv2v4RkVYyBH5. Parâmetros já disponíveis no
+motor, desligados por padrão:
+
+- `formulaPD: "proporcional"` → bônus de P&D = 72.000 × 3 × I_geral × s (hoje divide por s).
+- `regra.limites` nas perguntas de engajamento → limiares por rede (medianas Rival IQ 2025).
 
 ## Referências
 
 - Cornwell, T. B. (2020). *Sponsorship in Marketing: Effective Partnerships in Sports, Arts and Events* (2ª ed.). Routledge.
 - Crompton, J. L. (2004). Conceptualization and alternate operationalizations of the measurement of sponsorship effects on sport. *Leisure Studies*, 23(3), 267–281.
 - Meenaghan, T. (1991). The role of sponsorship in the marketing communications mix. *International Journal of Advertising*, 10(1), 35–47.
-- IBGE (2023). Censo Demográfico 2022: média de moradores por domicílio.
+- IBGE (2023). Censo Demográfico 2022: média de 2,79 moradores por domicílio (3,3 em 2010).
+- Rival IQ (2025). Social Media Industry Benchmark Report.
+- Rosen, S. (1974). Hedonic prices and implicit markets. *Journal of Political Economy*, 82(1), 34–55.

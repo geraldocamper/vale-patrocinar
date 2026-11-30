@@ -381,11 +381,5 @@
     "porMarca": "-"
    }
   }
- },
- "ajustesPlanilha": {
-  "multiplicadorPessoas": {
-   "2.04.01": 2.79
-  },
-  "motivo": "Planilha de out/2025 multiplica as crianças em contraturno (2.04.01) por 2,79 na contagem de pessoas."
  }
 }

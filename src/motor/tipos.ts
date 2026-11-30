@@ -54,7 +54,8 @@ export type Regra =
   | { tipo: "simNao"; pontos: number }
   | { tipo: "modalidade" }
   | { tipo: "tabela"; tabela: string }
-  | { tipo: "engajamento" }
+  /** Pontos: 0 se taxa < limites[0]; 1 se ≤ limites[1]; 2 acima. Padrão [0,5 %; 1 %]. */
+  | { tipo: "engajamento"; limites?: [number, number] }
   | { tipo: "direto" }
   | { tipo: "faixas"; faixas: [number, number][] };
 
@@ -116,19 +117,21 @@ export interface Metodologia {
   fontesEngajamento: Record<string, [string, string, string]>;
   /**
    * Pergunta que aciona o acréscimo de lei de incentivo (2.01.27, "Sim" = 1).
-   * Na planilha CBTM 2026 a fórmula aponta, por deslocamento do pivô, para a
-   * linha de 2.01.19 (equipe multidisciplinar); o motor segue a regra pretendida
-   * e o teste reproduz a divergência só naquele caso. Ver docs/metodologia.md.
+   * O acréscimo valoriza a verba que vem de dedução de imposto, e não só do
+   * caixa do patrocinador. A planilha CBTM 2026 apontava por erro para 2.01.19.
    */
   gatilhoLeiIncentivo: { codigo: string; modo: "pontuacao" | "simNao" };
   /**
-   * Multiplicadores aplicados apenas à contagem de pessoas impactadas (não ao
-   * valor). As planilhas de out/2025 multiplicam 2.04.01 (crianças em
-   * contraturno) por 2,79, a média de moradores por domicílio do Censo 2022
-   * (IBGE), como alcance indireto na família. O modelo de jul/2025 e a CBTM
-   * 2026 não aplicam.
+   * Multiplicadores aplicados só à contagem de pessoas impactadas (não ao
+   * valor), para o alcance indireto. Ex.: crianças em contraturno × moradores
+   * por domicílio.
    */
   multiplicadorPessoas?: Record<string, number>;
+  /**
+   * Fórmula do bônus de P&D (s = pontos P&D ÷ máximo):
+   * "v2" = base·s + base·3·I_geral ÷ s (planilha); "proporcional" = base·3·I_geral·s.
+   */
+  formulaPD?: "v2" | "proporcional";
 }
 
 export interface ResultadoFator {
