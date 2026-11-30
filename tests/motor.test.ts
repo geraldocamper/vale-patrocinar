@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { calcularValuation, METODOLOGIA_V2, type Fator, type Metodologia, type Respostas } from "../src/motor";
+import { calcularValuation, METODOLOGIA_V2, numero, type Fator, type Metodologia, type Respostas } from "../src/motor";
 
 /**
  * Testes de regressão: cada caso é uma planilha real de valuation v2.0
@@ -119,5 +119,16 @@ describe.each(casos)("caso $case ($entity)", (caso) => {
       expect(c.marcas, c.cota).toBe(e.marcas ?? 0);
       expect(Math.abs(c.valor - (e.valor ?? 0)), c.cota).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+describe("numero", () => {
+  it("lê formatos pt-BR e internacionais", () => {
+    expect(numero("16.000")).toBe(16000);
+    expect(numero("1.234,56")).toBe(1234.56);
+    expect(numero("1234.56")).toBe(1234.56);
+    expect(numero("0.5")).toBe(0.5);
+    expect(numero("0.125")).toBe(0.125);
+    expect(numero("")).toBe(0);
   });
 });

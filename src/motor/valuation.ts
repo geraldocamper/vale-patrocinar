@@ -17,12 +17,15 @@ import {
 
 const CATEGORIAS: Categoria[] = ["geral", ...FATORES, "propriedades"];
 
-/** Converte uma resposta em número. Aceita "1.234,56" (pt-BR) e "1234.56". */
+/** Converte uma resposta em número. Aceita "1.234,56" e "16.000" (pt-BR) e "1234.56". */
 export function numero(r: Resposta): number {
   if (r === null || r === undefined || r === "") return 0;
   if (typeof r === "number") return Number.isFinite(r) ? r : 0;
   const s = r.trim();
-  const normalizado = /,\d+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+  const normalizado =
+    /,\d+$/.test(s) || /^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)
+      ? s.replace(/\./g, "").replace(",", ".")
+      : s.replace(/,/g, "");
   const n = Number(normalizado);
   return Number.isFinite(n) ? n : 0;
 }
