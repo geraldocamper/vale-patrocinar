@@ -1,0 +1,169 @@
+/**
+ * Tipos do motor de valuation Vale Patrocinar (metodologia v2.0).
+ *
+ * O motor é puro: recebe respostas e parâmetros, devolve o resultado.
+ * Não acessa banco, rede ou relógio, para que qualquer valuation seja
+ * reprodutível e auditável.
+ */
+
+export type Categoria =
+  | "geral"
+  | "endomarketing"
+  | "comunidade"
+  | "esg"
+  | "receitas"
+  | "digital"
+  | "premium"
+  | "visibilidade"
+  | "propriedades";
+
+/** Categorias que viram fatores estratégicos com valor monetário. */
+export type Fator = Exclude<Categoria, "geral" | "propriedades">;
+
+export const FATORES: Fator[] = [
+  "endomarketing",
+  "comunidade",
+  "esg",
+  "receitas",
+  "digital",
+  "premium",
+  "visibilidade",
+];
+
+export const NOME_FATOR: Record<Fator, string> = {
+  endomarketing: "Endomarketing",
+  comunidade: "Envolver Comunidade (Fãs/Praticantes)",
+  esg: "ESG",
+  receitas: "Geração de Novas Receitas",
+  digital: "Presença Digital",
+  premium: "Relacionamento Premium",
+  visibilidade: "Visibilidade",
+};
+
+export const NOME_CATEGORIA: Record<Categoria, string> = {
+  geral: "Geral",
+  ...NOME_FATOR,
+  propriedades: "Inventário de propriedades",
+};
+
+export type Unidade = "pessoas" | "acoes" | "reais" | "info" | "horas";
+
+export type Regra =
+  | { tipo: "quantidade" }
+  | { tipo: "preenchido"; pontos: number }
+  | { tipo: "simNao"; pontos: number }
+  | { tipo: "modalidade" }
+  | { tipo: "tabela"; tabela: string }
+  | { tipo: "engajamento" }
+  | { tipo: "direto" }
+  | { tipo: "faixas"; faixas: [number, number][] };
+
+export interface ParametroIdvp {
+  /** Preço unitário de referência (R$ por pessoa, por ação ou fração do R$). */
+  base: number;
+  /** Se o preço é multiplicado por 3 × índice Geral. */
+  multiplicaIndiceGeral: boolean;
+  /** Acréscimo sobre a base quando há bônus de lei de incentivo (0,2 = 20 %). */
+  bonusLeiIncentivo: number;
+  memoria?: string;
+  justificativa?: string;
+}
+
+export interface Pergunta {
+  codigo: string;
+  categoria: Categoria;
+  classificacao: "tangivel" | "intangivel";
+  texto: string;
+  explicacao: string;
+  maximo: number | null;
+  regra: Regra;
+  unidade?: Unidade;
+  idvp?: ParametroIdvp;
+}
+
+export type Resposta = string | number | null | undefined;
+export type Respostas = Record<string, Resposta>;
+
+export interface FaixaCotas {
+  faixa: string;
+  de: number;
+  ate: number | null;
+  percentuais: Record<NomeCota, number>;
+  marcas: Record<NomeCota, number>;
+}
+
+export type NomeCota = "master" | "oficial" | "top" | "apoio" | "parceiro";
+export const COTAS: NomeCota[] = ["master", "oficial", "top", "apoio", "parceiro"];
+export const NOME_COTA: Record<NomeCota, string> = {
+  master: "Máster",
+  oficial: "Oficial",
+  top: "Top",
+  apoio: "Apoio",
+  parceiro: "Parceiro Estratégico",
+};
+
+export interface Metodologia {
+  versao: string;
+  perguntas: Pergunta[];
+  tabelas: Record<string, Record<string, number>>;
+  modalidades: Record<string, number>;
+  faixasCotas: FaixaCotas[];
+  /** Valor anual de referência do bônus de P&D (aluguel equivalente de laboratório). */
+  baseBonusPD: number;
+  /** Códigos das perguntas que compõem o bônus de P&D. */
+  perguntasPD: string[];
+  /** Fontes das taxas de engajamento: [engajamento, seguidores, posts]. */
+  fontesEngajamento: Record<string, [string, string, string]>;
+  /**
+   * Pergunta que aciona o acréscimo de lei de incentivo (2.01.27, "Sim" = 1).
+   * Na planilha CBTM 2026 a fórmula aponta, por deslocamento do pivô, para a
+   * linha de 2.01.19 (equipe multidisciplinar); o motor segue a regra pretendida
+   * e o teste reproduz a divergência só naquele caso. Ver docs/metodologia.md.
+   */
+  gatilhoLeiIncentivo: { codigo: string; modo: "pontuacao" | "simNao" };
+  /**
+   * Multiplicadores aplicados apenas à contagem de pessoas impactadas (não ao
+   * valor). As planilhas de out/2025 multiplicam 2.04.01 (crianças em
+   * contraturno) por 2,79, a média de moradores por domicílio do Censo 2022
+   * (IBGE), como alcance indireto na família. O modelo de jul/2025 e a CBTM
+   * 2026 não aplicam.
+   */
+  multiplicadorPessoas?: Record<string, number>;
+}
+
+export interface ResultadoFator {
+  fator: Fator;
+  nome: string;
+  indice: number;
+  pessoas: number;
+  reais: number;
+  acoes: number;
+  valor: number;
+  custoPerCapita: number;
+}
+
+export interface ResultadoCota {
+  cota: NomeCota;
+  nome: string;
+  percentual: number;
+  valor: number;
+  marcas: number;
+  valorPorMarca: number | null;
+}
+
+export interface Resultado {
+  versao: string;
+  pontuacoes: Record<string, number>;
+  indices: Record<Categoria, number>;
+  indiceIntangivelTotal: number;
+  fatores: ResultadoFator[];
+  bonusPD: number;
+  valorJusto: number;
+  pessoas: number;
+  custoPerCapita: number;
+  faixa: string;
+  cotas: ResultadoCota[];
+  /** Os 3 fatores de maior valor: o posicionamento recomendado. */
+  destaques: Fator[];
+  valorLeiIncentivo: number;
+}
