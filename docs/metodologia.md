@@ -45,6 +45,27 @@ Revisão completa: https://claude.ai/artifact/WPUvdYo1duv2v4RkVYyBH5
 | Qualidade dos dados | alertas: engajamento > 10 × mediana, item > 40 % do valor, Sim/Não incoerente com quantidade, parte maior que o todo |
 | Preços | `correcaoPrecos` (IPCA acumulado desde `dataPrecos` = 2025-07), hoje 1 |
 
+### Decisões de 02/12/2026 (v2.1)
+
+1. **Valor = fatores escolhidos.** `apenasFatoresEscolhidos`: o valuation soma só os fatores marcados
+   em 2.01.30–32 e os acrescentados na revisão (`extra.fatoresAdicionais`); P&D e Novos Mercados não
+   são fatores valorados; sem escolha, todos contam. Nos 5 casos entregues, os únicos fatores com valor
+   já eram os escolhidos: nenhum valor muda.
+2. **Jornada guiada.** Perguntas dependentes só aparecem quando a resposta anterior abre o caminho
+   (`CONDICAO` em `src/jornada/telas.ts`); respostas escondidas e marcadas como "não sei" ficam fora
+   do cálculo (`respostasEfetivas`).
+3. **Coerência Sim/Não × quantidade** estendida a sócios (2.03.01/02), visitas (2.03.11/12),
+   hospitalidade, camarotes e eventos corporativos. Em 3 dos 5 casos entregues, 2.03.01 = "Não" com
+   sócios informados em 2.03.02 (CBCricket 1.200, CBFA 4.300, CBSquash 500): a pergunta foi lida como
+   "sócio-torcedor"; a jornada a reescreve como "qualquer forma de filiação com cadastro".
+4. **Confiabilidade** (`src/jornada/confiabilidade.ts`): parte do valor tangível com fonte informada;
+   Alta ≥ 70 %, Média ≥ 40 % (a calibrar).
+5. **Contrapartidas por cota** (`src/plano/contrapartidas.ts`), regras extraídas dos planos de
+   referência e verificadas em `tests/contrapartidas.test.ts`: espaço = % da cota renormalizado entre
+   as cotas que recebem o item; contáveis = 1 por marca, da cota mais alta para a mais baixa;
+   capacidades = total × % renormalizado; uniforme de passeio 40/33/27 e publiposts 6/3/2/1 fixos
+   (origem a confirmar).
+
 Valores de referência da v2.1 (`tests/metodologia-v2-1.test.ts`): CBTM 2026 R$ 6.097.421 (−0,9 %),
 CBCricket R$ 5.809.912 (−6,8 %), CBFA R$ 623.933 (−58,6 %, respostas conflitantes de público),
 CBBS R$ 892.227 (−3,9 %), CBSquash R$ 265.028 (+9,6 %).

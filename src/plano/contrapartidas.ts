@@ -196,7 +196,7 @@ export function aplicarAjustes(
 }
 
 export function formatarCelula(v: ValorCelula | undefined, unidade: Unidade): string {
-  if (v === null || v === undefined || v === "") return "";
+  if (v === null || v === undefined || v === "" || v === 0) return "";
   if (typeof v === "string") return v;
   return unidade === "%" ? `${v}%` : v.toLocaleString("pt-BR");
 }

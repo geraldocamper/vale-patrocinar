@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   calcularValuation,
   METODOLOGIA_ATUAL,
@@ -12,6 +12,8 @@ import {
 } from "@/motor";
 import { campoDa, frase } from "@/lib/campos";
 import { percentual, reais } from "@/lib/formato";
+import { atualizarRascunho, limparRascunho, useRascunho } from "@/jornada/rascunho";
+import { respostasEfetivas, visivel } from "@/jornada/telas";
 import { Relatorio } from "./Relatorio";
 
 const ORDEM: Categoria[] = [
@@ -25,23 +27,16 @@ const ORDEM: Categoria[] = [
   "endomarketing",
   "propriedades",
 ];
-const CHAVE = "vale-patrocinar:respostas";
-
 export function Questionario() {
-  const [respostas, setRespostas] = useState<Respostas>({});
+  const { respostas, perfil, origens } = useRascunho();
   const [aba, setAba] = useState<Categoria>("geral");
   const [verRelatorio, setVerRelatorio] = useState(false);
 
-  useEffect(() => {
-    const salvo = localStorage.getItem(CHAVE);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- restaura rascunho salvo no navegador
-    if (salvo) setRespostas(JSON.parse(salvo));
-  }, []);
-  useEffect(() => {
-    localStorage.setItem(CHAVE, JSON.stringify(respostas));
-  }, [respostas]);
-
-  const resultado = useMemo(() => calcularValuation(METODOLOGIA_ATUAL, respostas), [respostas]);
+  // Mesmo cálculo da jornada guiada: sem perguntas escondidas pela ramificação nem "não sei".
+  const resultado = useMemo(
+    () => calcularValuation(METODOLOGIA_ATUAL, respostasEfetivas(respostas, perfil, origens)),
+    [respostas, perfil, origens],
+  );
   const porCategoria = useMemo(() => {
     const g = new Map<Categoria, Pergunta[]>();
     for (const p of METODOLOGIA_ATUAL.perguntas.filter((q) => !q.inativa)) g.set(p.categoria, [...(g.get(p.categoria) ?? []), p]);
@@ -50,13 +45,14 @@ export function Questionario() {
   const respondidas = (c: Categoria) =>
     (porCategoria.get(c) ?? []).filter((p) => respostas[p.codigo] !== undefined && respostas[p.codigo] !== "").length;
 
-  const definir = (codigo: string, valor: string) => setRespostas((r) => ({ ...r, [codigo]: valor }));
+  const definir = (codigo: string, valor: string) =>
+    atualizarRascunho((r) => ({ ...r, respostas: { ...r.respostas, [codigo]: valor } }));
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <button
-          onClick={() => confirmarLimpar() && setRespostas({})}
+          onClick={() => confirmarLimpar() && limparRascunho()}
           className="ml-auto text-neutral-500 underline hover:text-neutral-800"
         >
           Limpar respostas
@@ -82,6 +78,11 @@ export function Questionario() {
         {(porCategoria.get(aba) ?? []).map((p) => (
           <li key={p.codigo}>
             <Questao p={p} valor={respostas[p.codigo]} respostas={respostas} onChange={(v) => definir(p.codigo, v)} />
+            {!visivel(p.codigo, respostas, perfil) && (
+              <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">
+                Não entra no valor: depende de uma resposta anterior (ramificação).
+              </p>
+            )}
           </li>
         ))}
       </ol>

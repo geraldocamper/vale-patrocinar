@@ -21,10 +21,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Vale <span className="text-emerald-600">Patrocinar</span>
             </Link>
             <Link href="/detentor" className="hover:text-emerald-600">
-              Sou detentor de direitos
+              <span className="sm:hidden">Detentor</span>
+              <span className="hidden sm:inline">Sou detentor de direitos</span>
             </Link>
             <Link href="/empresa" className="hover:text-emerald-600">
-              Sou empresa
+              <span className="sm:hidden">Empresa</span>
+              <span className="hidden sm:inline">Sou empresa</span>
             </Link>
             <Link href="/metodologia" className="ml-auto hover:text-emerald-600">
               Metodologia

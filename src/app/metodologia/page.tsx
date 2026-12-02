@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import { MEDIANAS_ENGAJAMENTO, METODOLOGIA_ATUAL, MORADORES_POR_DOMICILIO } from "@/motor";
+import { mesAno } from "@/lib/formato";
 
 export const metadata: Metadata = { title: "Metodologia" };
 
 const pct = (x: number) => `${(x * 100).toLocaleString("pt-BR", { maximumFractionDigits: 3 })}%`;
 
 const MUDANCAS: [string, string, string, string][] = [
+  [
+    "Fatores do valor",
+    "Soma dos sete fatores, escolhidos ou não",
+    "Soma só dos fatores escolhidos como destaque (2.01.30 a 2.01.32), com opção de acrescentar outros",
+    "O plano vende o que a entidade entrega de melhor. Nos cinco valuations já entregues, os únicos fatores com valor já eram os escolhidos: nenhum valor muda (02/12/2026).",
+  ],
   [
     "Bônus de P&D",
     "72.000·s + 72.000·3·I ÷ s: quem oferecia menos abertura recebia mais",
@@ -87,7 +94,7 @@ export default function Metodologia() {
         <ol className="list-decimal space-y-2 pl-5">
           <li>
             <strong>Entrega tangível.</strong> Pessoas, ações e receitas declaradas, cada uma com um preço de referência de
-            mercado (preços de {METODOLOGIA_ATUAL.dataPrecos}).
+            mercado (preços de {mesAno(METODOLOGIA_ATUAL.dataPrecos)}).
           </li>
           <li>
             <strong>Qualidade intangível.</strong> 142 perguntas somam até 291 pontos em oito dimensões. O índice de cada
@@ -101,8 +108,8 @@ export default function Metodologia() {
             <strong>Valor por fator.</strong> Soma de quantidade × preço ajustado, multiplicada por (1 + índice do fator).
           </li>
           <li>
-            <strong>Valor justo.</strong> Soma dos sete fatores mais o bônus de P&amp;D, distribuída em até cinco cotas
-            conforme a faixa de valor.
+            <strong>Valor justo.</strong> Soma dos fatores que a entidade escolhe como destaque (até três, mais os que
+            acrescentar na revisão) e do bônus de P&amp;D, distribuída em até cinco cotas conforme a faixa de valor.
           </li>
         </ol>
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
@@ -139,6 +146,23 @@ export default function Metodologia() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold">Do valor ao plano de patrocínio</h2>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong>Confiabilidade das informações.</strong> Parte do valor tangível apoiada em números com fonte
+            informada (link ou documento): Alta a partir de 70 %, Média a partir de 40 %. Faixas iniciais, a calibrar.
+            Respostas marcadas como “não sei” e perguntas fora da ramificação escolhida não entram no valor.
+          </li>
+          <li>
+            <strong>Contrapartidas por cota.</strong> Espaços compartilhados (backdrop, site, materiais) são divididos na
+            proporção do percentual de cada cota; itens contáveis (placas, marcas no uniforme) vão um por marca, da cota
+            mais alta para a mais baixa, enquanto houver estoque; capacidades (ingressos, hospitalidade, diárias) são
+            repartidas na proporção da cota. O detentor pode ajustar qualquer célula antes de baixar o plano.
+          </li>
+        </ul>
       </section>
 
       <section className="space-y-3">
