@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { FATORES, NOME_FATOR, type Fator, type Resultado } from "@/motor";
 import { inteiro, percentual, reais, reaisCentavos } from "@/lib/formato";
 
@@ -69,14 +68,18 @@ export function Matching({ propriedades }: { propriedades: Propriedade[] }) {
         />
       </label>
 
+      {ranking.length === 0 && (
+        <p className="rounded-xl border border-dashed border-neutral-300 p-6 text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
+          Ainda não há planos de patrocínio publicados. Quando os detentores publicarem os seus, eles aparecem aqui,
+          ordenados pela aderência aos objetivos e ao orçamento da sua marca.
+        </p>
+      )}
       <ol className="space-y-3">
         {ranking.map(({ p, foco, cota, nota }, i) => (
           <li key={p.slug} className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
             <div className="flex flex-wrap items-baseline gap-x-4">
               <span className="text-neutral-400">{i + 1}.</span>
-              <Link href={`/casos/${p.slug}`} className="font-medium hover:text-emerald-600">
-                {p.entidade}
-              </Link>
+              <span className="font-medium">{p.entidade}</span>
               <span className="ml-auto text-sm text-neutral-500">Aderência {percentual(nota)}</span>
             </div>
             <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">

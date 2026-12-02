@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Questionario } from "@/components/Questionario";
-import { CASOS } from "@/lib/casos";
 
 export const metadata: Metadata = { title: "Questionário do detentor de direitos" };
 
@@ -14,7 +13,7 @@ export default function Detentor() {
           neste navegador. Use dados dos últimos 12 meses.
         </p>
       </header>
-      <Questionario exemplos={CASOS.map(({ slug, sigla, respostas }) => ({ slug, sigla, respostas }))} />
+      <Questionario />
     </div>
   );
 }

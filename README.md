@@ -15,7 +15,7 @@ Dois públicos:
 |---|---|
 | `src/motor/` | Motor de valuation v2.0, puro e sem dependências (perguntas, tabelas e cotas em `dados/`) |
 | `tests/` | Testes de regressão contra 5 planilhas reais (CBTM 2026, CBBS, CBCricket, CBFA, CBSquash) |
-| `src/app/` | Páginas Next.js: início, `/detentor`, `/empresa`, `/casos` |
+| `src/app/` | Páginas Next.js: início, `/detentor`, `/empresa`, `/metodologia` |
 | `docs/metodologia.md` | Fórmulas, divergências entre planilhas e referências |
 
 ## Rodar

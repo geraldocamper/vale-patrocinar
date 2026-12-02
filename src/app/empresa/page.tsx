@@ -1,15 +1,9 @@
 import type { Metadata } from "next";
 import { Matching } from "@/components/Matching";
-import { CASOS, valuationEntregue } from "@/lib/casos";
 
 export const metadata: Metadata = { title: "Para empresas" };
 
 export default function Empresa() {
-  const propriedades = CASOS.map((c) => ({
-    slug: c.slug,
-    entidade: c.entidade,
-    resultado: valuationEntregue(c),
-  }));
   return (
     <div className="space-y-6">
       <header className="space-y-2">
@@ -19,7 +13,8 @@ export default function Empresa() {
           justo vem justamente daquilo que você busca.
         </p>
       </header>
-      <Matching propriedades={propriedades} />
+      {/* Vitrine alimentada pelos planos que os detentores publicarem (fase de contas e publicação). */}
+      <Matching propriedades={[]} />
     </div>
   );
 }

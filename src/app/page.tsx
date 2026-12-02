@@ -5,7 +5,7 @@ export default function Inicio() {
     <div className="space-y-16">
       <section className="space-y-5">
         <h1 className="max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">
-          Patrocínio pelo que a propriedade <span className="text-emerald-600">entrega</span>, não pelo que ela custa.
+          Patrocínio pelo que a propriedade <span className="text-emerald-600">vale e entrega</span> para as marcas
         </h1>
         <p className="max-w-2xl text-lg text-neutral-600 dark:text-neutral-400">
           O Vale Patrocinar calcula o valor justo de uma propriedade esportiva a partir das pessoas que ela alcança, das
@@ -41,12 +41,7 @@ export default function Inicio() {
       </section>
 
       <p className="text-sm text-neutral-500">
-        Entenda <Link href="/metodologia" className="underline">a metodologia e suas fontes</Link>. Quer ver um resultado
-        pronto?{" "}
-        <Link href="/casos" className="underline">
-          Veja os casos de confederações brasileiras
-        </Link>
-        .
+        Entenda <Link href="/metodologia" className="underline">a metodologia e suas fontes</Link>.
       </p>
     </div>
   );

@@ -29,9 +29,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/metodologia" className="ml-auto hover:text-emerald-600">
               Metodologia
             </Link>
-            <Link href="/casos" className="hover:text-emerald-600">
-              Casos
-            </Link>
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">{children}</main>

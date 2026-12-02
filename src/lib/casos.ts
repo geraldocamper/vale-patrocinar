@@ -12,7 +12,10 @@ import {
   type Resultado,
 } from "@/motor";
 
-/** Valuations já entregues: exemplo, teste de regressão e histórico. */
+/**
+ * Valuations já entregues por Geraldo (CBTM, CBBS, CBCricket, CBFA, CBSquash).
+ * Uso INTERNO: balizadores e testes de regressão. Não exibir na interface pública.
+ */
 export interface CasoExemplo {
   slug: string;
   entidade: string;

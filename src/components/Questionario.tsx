@@ -12,7 +12,6 @@ import {
 } from "@/motor";
 import { campoDa, frase } from "@/lib/campos";
 import { percentual, reais } from "@/lib/formato";
-import type { CasoExemplo } from "@/lib/casos";
 import { Relatorio } from "./Relatorio";
 
 const ORDEM: Categoria[] = [
@@ -28,7 +27,7 @@ const ORDEM: Categoria[] = [
 ];
 const CHAVE = "vale-patrocinar:respostas";
 
-export function Questionario({ exemplos }: { exemplos: Pick<CasoExemplo, "slug" | "sigla" | "respostas">[] }) {
+export function Questionario() {
   const [respostas, setRespostas] = useState<Respostas>({});
   const [aba, setAba] = useState<Categoria>("geral");
   const [verRelatorio, setVerRelatorio] = useState(false);
@@ -56,16 +55,6 @@ export function Questionario({ exemplos }: { exemplos: Pick<CasoExemplo, "slug" 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <span className="text-neutral-500">Carregar exemplo real:</span>
-        {exemplos.map((e) => (
-          <button
-            key={e.slug}
-            onClick={() => setRespostas(e.respostas)}
-            className="rounded border border-neutral-300 px-2 py-1 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
-          >
-            {e.sigla}
-          </button>
-        ))}
         <button
           onClick={() => confirmarLimpar() && setRespostas({})}
           className="ml-auto text-neutral-500 underline hover:text-neutral-800"
