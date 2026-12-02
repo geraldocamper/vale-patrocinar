@@ -1,4 +1,5 @@
 import {
+  CHAVE_FATORES_ADICIONAIS,
   COTAS,
   FATORES,
   NOME_COTA,
@@ -38,6 +39,26 @@ function preenchida(r: Resposta): boolean {
 
 function ehSim(r: Resposta): boolean {
   return typeof r === "string" && r.trim().toLowerCase() === "sim";
+}
+
+const FATOR_POR_NOME = new Map<string, Fator>(FATORES.map((f) => [NOME_FATOR[f].toLowerCase(), f]));
+
+/**
+ * Fatores escolhidos como destaque, na ordem da escolha, sem repetição.
+ * Opções que não são fatores valorados (P&D, Novos Mercados) são ignoradas.
+ */
+export function fatoresEscolhidos(m: Metodologia, respostas: Respostas): Fator[] {
+  const perguntas = m.apenasFatoresEscolhidos?.perguntas ?? [];
+  const nomes = [
+    ...perguntas.map((c) => respostas[c]),
+    ...String(respostas[CHAVE_FATORES_ADICIONAIS] ?? "").split(";"),
+  ];
+  const fatores: Fator[] = [];
+  for (const n of nomes) {
+    const f = typeof n === "string" ? FATOR_POR_NOME.get(n.trim().toLowerCase()) : undefined;
+    if (f && !fatores.includes(f)) fatores.push(f);
+  }
+  return fatores;
 }
 
 /** Taxa de engajamento por post e por seguidor, como na planilha: (engajamento / seguidores) / posts. */
@@ -172,8 +193,24 @@ export function calcularValuation(m: Metodologia, respostas: Respostas): Resulta
     }
   }
 
+  const escolhidos = m.apenasFatoresEscolhidos ? fatoresEscolhidos(m, respostas) : [];
+  const conta = (f: Fator) => escolhidos.length === 0 || escolhidos.includes(f);
+
   const contribuicoes: Contribuicao[] = [];
   const fatores: ResultadoFator[] = FATORES.map((fator: Fator) => {
+    if (!conta(fator))
+      return {
+        fator,
+        nome: NOME_FATOR[fator],
+        indice: indices[fator],
+        pessoas: 0,
+        impactos: 0,
+        reais: 0,
+        acoes: 0,
+        valor: 0,
+        custoPerCapita: 0,
+        escolhido: false,
+      };
     let impactos = 0;
     let reais = 0;
     let acoes = 0;
@@ -207,6 +244,7 @@ export function calcularValuation(m: Metodologia, respostas: Respostas): Resulta
       acoes,
       valor,
       custoPerCapita: pessoas ? valor / pessoas : 0,
+      escolhido: escolhidos.length === 0 || escolhidos.includes(fator),
     };
   });
   contribuicoes.sort((a, b) => b.valor - a.valor);
@@ -257,6 +295,7 @@ export function calcularValuation(m: Metodologia, respostas: Respostas): Resulta
     indices,
     indiceIntangivelTotal: maximoTotal ? somaTotal / maximoTotal : 0,
     fatores,
+    fatoresEscolhidos: escolhidos,
     bonusPD,
     valorJusto,
     pessoas,

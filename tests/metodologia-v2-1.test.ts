@@ -8,6 +8,8 @@ import {
   MEDIANAS_ENGAJAMENTO,
   METODOLOGIA_V2,
   METODOLOGIA_V2_1 as M,
+  CHAVE_FATORES_ADICIONAIS,
+  fatoresEscolhidos,
   type Respostas,
 } from "../src/motor";
 
@@ -140,5 +142,43 @@ describe("3. calibração", () => {
     const preco = (r: typeof a, c: string) => r.contribuicoes.find((x) => x.codigo === c)!.precoUnitario;
     expect(preco(b, "2.03.02") / preco(a, "2.03.02")).toBeCloseTo(1.05, 9);
     expect(preco(b, "2.05.01")).toBeCloseTo(preco(a, "2.05.01"), 9);
+  });
+});
+
+describe("4. valuation só dos fatores escolhidos (02/12/2026)", () => {
+  it("nos 5 casos entregues, os fatores com valor já são exatamente os escolhidos", () => {
+    for (const c of casos) {
+      const r = calcularValuation(M, c.answers);
+      expect(r.fatoresEscolhidos).toHaveLength(3);
+      const comValor = r.fatores.filter((f) => f.valor > 0).map((f) => f.fator);
+      expect(r.fatoresEscolhidos).toEqual(expect.arrayContaining(comValor));
+    }
+  });
+
+  it("resposta em fator não escolhido não muda o valor", () => {
+    const base = caso("cbtm-2026");
+    const comExtra = { ...base, "2.07.02": 5_000, "2.04.02": 10_000 }; // premium e ESG não escolhidos
+    expect(calcularValuation(M, comExtra).valorJusto).toBeCloseTo(calcularValuation(M, base).valorJusto, 6);
+  });
+
+  it("fator acrescentado na revisão passa a contar", () => {
+    const base = { ...caso("cbtm-2026"), "2.07.02": 5_000 };
+    const r = calcularValuation(M, { ...base, [CHAVE_FATORES_ADICIONAIS]: "Relacionamento Premium" });
+    expect(r.fatoresEscolhidos).toContain("premium");
+    expect(r.fatores.find((f) => f.fator === "premium")!.valor).toBeGreaterThan(0);
+    expect(r.valorJusto).toBeGreaterThan(calcularValuation(M, base).valorJusto);
+  });
+
+  it("P&D e Novos Mercados não são fatores valorados; sem escolha, todos contam", () => {
+    expect(fatoresEscolhidos(M, { "2.01.30": "P&D", "2.01.31": "Novos Mercados", "2.01.32": "ESG" })).toEqual(["esg"]);
+    const semEscolha: Respostas = { ...caso("cbtm-2026"), "2.07.02": 100 };
+    for (const c of ["2.01.30", "2.01.31", "2.01.32"]) delete semEscolha[c];
+    const r = calcularValuation(M, semEscolha);
+    expect(r.fatoresEscolhidos).toEqual([]);
+    expect(r.fatores.find((f) => f.fator === "premium")!.valor).toBeGreaterThan(0);
+  });
+
+  it("a v2.0 (entregues) não aplica a regra", () => {
+    expect(METODOLOGIA_V2.apenasFatoresEscolhidos).toBeUndefined();
   });
 });

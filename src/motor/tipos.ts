@@ -94,6 +94,9 @@ export interface Pergunta {
 export type Resposta = string | number | null | undefined;
 export type Respostas = Record<string, Resposta>;
 
+/** Fatores acrescentados além dos 3 escolhidos (nomes separados por ";"). */
+export const CHAVE_FATORES_ADICIONAIS = "extra.fatoresAdicionais";
+
 export interface FaixaCotas {
   faixa: string;
   de: number;
@@ -163,6 +166,12 @@ export interface Metodologia {
   };
   /** Cotas com percentuais interpolados dentro de cada faixa (preço contínuo). */
   cotasContinuas?: boolean;
+  /**
+   * v2.1: o valuation soma só os fatores que o detentor escolheu como destaque
+   * (perguntas listadas + fatores adicionais em CHAVE_FATORES_ADICIONAIS).
+   * Sem nenhum fator escolhido, todos os fatores contam (compatibilidade).
+   */
+  apenasFatoresEscolhidos?: { perguntas: string[] };
   /** Regras de consistência das respostas. */
   validacao?: {
     /** Alerta quando a taxa de engajamento passa de N vezes a mediana de mercado. */
@@ -200,6 +209,8 @@ export interface ResultadoFator {
   acoes: number;
   valor: number;
   custoPerCapita: number;
+  /** Fator escolhido como destaque (ou todos, se a metodologia não restringe). */
+  escolhido: boolean;
 }
 
 export interface ResultadoCota {
@@ -217,6 +228,8 @@ export interface Resultado {
   indices: Record<Categoria, number>;
   indiceIntangivelTotal: number;
   fatores: ResultadoFator[];
+  /** Fatores escolhidos pelo detentor, na ordem da escolha (vazio = nenhum escolhido). */
+  fatoresEscolhidos: Fator[];
   bonusPD: number;
   valorJusto: number;
   /** Pessoas alcançadas. Na v2.0 é a soma de todos os itens em pessoas (= impactos). */

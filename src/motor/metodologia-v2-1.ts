@@ -110,6 +110,9 @@ export const METODOLOGIA_V2_1: Metodologia = {
   },
   // 3.3 Preço das cotas contínuo entre faixas.
   cotasContinuas: true,
+  // 02/12/2026: o valuation soma só os fatores escolhidos como destaque, como nos
+  // planos Epic Slam e MadLand. Nos 5 casos entregues não muda nenhum valor.
+  apenasFatoresEscolhidos: { perguntas: ["2.01.30", "2.01.31", "2.01.32"] },
   // 2.3 Consistência das respostas.
   validacao: {
     engajamentoMaximoVezesMediana: 10,
