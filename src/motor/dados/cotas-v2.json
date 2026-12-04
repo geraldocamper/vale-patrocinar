@@ -1,0 +1,249 @@
+[
+ {
+  "faixa": "Propriedades E",
+  "de": 1000,
+  "ate": 10000,
+  "percentuais": {
+   "master": 0.6,
+   "oficial": 0.4,
+   "top": 0,
+   "apoio": 0,
+   "parceiro": 0
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 0,
+   "apoio": 0,
+   "parceiro": 0
+  }
+ },
+ {
+  "faixa": "Propriedades D1",
+  "de": 10001,
+  "ate": 50000,
+  "percentuais": {
+   "master": 0.5,
+   "oficial": 0.3,
+   "top": 0.2,
+   "apoio": 0,
+   "parceiro": 0
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 0,
+   "parceiro": 0
+  }
+ },
+ {
+  "faixa": "Propriedades D2",
+  "de": 50001,
+  "ate": 150000,
+  "percentuais": {
+   "master": 0.5,
+   "oficial": 0.3,
+   "top": 0.2,
+   "apoio": 0,
+   "parceiro": 0
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 0,
+   "parceiro": 0
+  }
+ },
+ {
+  "faixa": "Propriedades C1",
+  "de": 150001,
+  "ate": 500000,
+  "percentuais": {
+   "master": 0.4,
+   "oficial": 0.3,
+   "top": 0.2,
+   "apoio": 0.1,
+   "parceiro": 0
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 8,
+   "parceiro": 0
+  }
+ },
+ {
+  "faixa": "Propriedades C2",
+  "de": 500001,
+  "ate": 1000000,
+  "percentuais": {
+   "master": 0.4,
+   "oficial": 0.3,
+   "top": 0.2,
+   "apoio": 0.1,
+   "parceiro": 0
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 8,
+   "parceiro": 0
+  }
+ },
+ {
+  "faixa": "Propriedades C3",
+  "de": 1000001,
+  "ate": 2000000,
+  "percentuais": {
+   "master": 0.4,
+   "oficial": 0.3,
+   "top": 0.2,
+   "apoio": 0.1,
+   "parceiro": 0
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 8,
+   "parceiro": 0
+  }
+ },
+ {
+  "faixa": "Propriedades B1",
+  "de": 2000001,
+  "ate": 3000000,
+  "percentuais": {
+   "master": 0.4,
+   "oficial": 0.3,
+   "top": 0.2,
+   "apoio": 0.1,
+   "parceiro": 0
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 8,
+   "parceiro": 0
+  }
+ },
+ {
+  "faixa": "Propriedades B2",
+  "de": 3000001,
+  "ate": 4000000,
+  "percentuais": {
+   "master": 0.4,
+   "oficial": 0.3,
+   "top": 0.2,
+   "apoio": 0.1,
+   "parceiro": 0
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 8,
+   "parceiro": 0
+  }
+ },
+ {
+  "faixa": "Propriedades B3",
+  "de": 4000001,
+  "ate": 5000000,
+  "percentuais": {
+   "master": 0.4,
+   "oficial": 0.3,
+   "top": 0.2,
+   "apoio": 0.1,
+   "parceiro": 0
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 8,
+   "parceiro": 0
+  }
+ },
+ {
+  "faixa": "Propriedades A",
+  "de": 5000001,
+  "ate": 7500000,
+  "percentuais": {
+   "master": 0.35,
+   "oficial": 0.3,
+   "top": 0.2,
+   "apoio": 0.1,
+   "parceiro": 0.05
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 8,
+   "parceiro": 10
+  }
+ },
+ {
+  "faixa": "Propriedades A+",
+  "de": 7500001,
+  "ate": 10000000,
+  "percentuais": {
+   "master": 0.35,
+   "oficial": 0.3,
+   "top": 0.2,
+   "apoio": 0.1,
+   "parceiro": 0.05
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 8,
+   "parceiro": 10
+  }
+ },
+ {
+  "faixa": "Propriedades A++",
+  "de": 10000001,
+  "ate": 25000000,
+  "percentuais": {
+   "master": 0.3,
+   "oficial": 0.25,
+   "top": 0.2,
+   "apoio": 0.15,
+   "parceiro": 0.1
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 8,
+   "parceiro": 10
+  }
+ },
+ {
+  "faixa": "Propriedades A+++",
+  "de": 25000001,
+  "ate": null,
+  "percentuais": {
+   "master": 0.3,
+   "oficial": 0.25,
+   "top": 0.2,
+   "apoio": 0.15,
+   "parceiro": 0.1
+  },
+  "marcas": {
+   "master": 2,
+   "oficial": 4,
+   "top": 6,
+   "apoio": 8,
+   "parceiro": 10
+  }
+ }
+]
