@@ -6,7 +6,7 @@ export type Nivel = "Alta" | "Média" | "Baixa";
 /**
  * Confiabilidade das informações (o "Baixa → Alta" dos planos): parcela do valor
  * tangível apoiada em resposta com fonte informada (link ou documento).
- * Faixas propostas em 02/12/2026, a calibrar: Alta ≥ 70 %, Média ≥ 40 %.
+ * Faixas aprovadas em 04/12/2026: Alta ≥ 70 %, Média ≥ 40 %.
  */
 export function confiabilidade(r: Resultado, origens: Record<string, Origem>) {
   const total = r.contribuicoes.reduce((a, c) => a + c.valor, 0);

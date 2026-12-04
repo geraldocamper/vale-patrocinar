@@ -153,14 +153,16 @@ export default function Metodologia() {
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>Confiabilidade das informações.</strong> Parte do valor tangível apoiada em números com fonte
-            informada (link ou documento): Alta a partir de 70 %, Média a partir de 40 %. Faixas iniciais, a calibrar.
+            informada (link ou documento): Alta a partir de 70 %, Média a partir de 40 %.
             Respostas marcadas como “não sei” e perguntas fora da ramificação escolhida não entram no valor.
           </li>
           <li>
             <strong>Contrapartidas por cota.</strong> Espaços compartilhados (backdrop, site, materiais) são divididos na
             proporção do percentual de cada cota; itens contáveis (placas, marcas no uniforme) vão um por marca, da cota
             mais alta para a mais baixa, enquanto houver estoque; capacidades (ingressos, hospitalidade, diárias) são
-            repartidas na proporção da cota. O detentor pode ajustar qualquer célula antes de baixar o plano.
+            repartidas na proporção da cota. Uniformes de passeio (40/33/27 %) e publiposts (6, 3, 2 e 1 por ano) seguem
+            pesos fixos, convenção de organização do método. O detentor pode ajustar qualquer célula antes de baixar o
+            plano.
           </li>
         </ul>
       </section>

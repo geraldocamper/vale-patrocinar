@@ -59,12 +59,12 @@ Revisão completa: https://claude.ai/artifact/WPUvdYo1duv2v4RkVYyBH5
    sócios informados em 2.03.02 (CBCricket 1.200, CBFA 4.300, CBSquash 500): a pergunta foi lida como
    "sócio-torcedor"; a jornada a reescreve como "qualquer forma de filiação com cadastro".
 4. **Confiabilidade** (`src/jornada/confiabilidade.ts`): parte do valor tangível com fonte informada;
-   Alta ≥ 70 %, Média ≥ 40 % (a calibrar).
+   Alta ≥ 70 %, Média ≥ 40 % (aprovadas em 04/12/2026).
 5. **Contrapartidas por cota** (`src/plano/contrapartidas.ts`), regras extraídas dos planos de
    referência e verificadas em `tests/contrapartidas.test.ts`: espaço = % da cota renormalizado entre
    as cotas que recebem o item; contáveis = 1 por marca, da cota mais alta para a mais baixa;
    capacidades = total × % renormalizado; uniforme de passeio 40/33/27 e publiposts 6/3/2/1 fixos
-   (origem a confirmar).
+   (convenção de organização adotada por Geraldo, sem fonte externa; confirmado em 04/12/2026).
 
 Valores de referência da v2.1 (`tests/metodologia-v2-1.test.ts`): CBTM 2026 R$ 6.097.421 (−0,9 %),
 CBCricket R$ 5.809.912 (−6,8 %), CBFA R$ 623.933 (−58,6 %, respostas conflitantes de público),

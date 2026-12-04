@@ -10,7 +10,8 @@ import { NOME_COTA, numero, type NomeCota, type Respostas } from "@/motor";
  *  - capacidade (ingressos, camarotes): total × percentual renormalizado, arredondado
  *    (MadLand: 600 lugares → 240/180/120/60; camarotes 10 → 4/3/2);
  *  - itens por marca (placas, equipamentos): um por marca da cota, enquanto houver estoque (2/4/6);
- *  - pesos fixos dos planos: uniformes de passeio 40/33/27 e publiposts 6/3/2/1.
+ *  - pesos fixos dos planos: uniformes de passeio 40/33/27 e publiposts 6/3/2/1. Convenção
+ *    de organização adotada pelo autor do método, sem fonte externa (confirmado em 04/12/2026).
  * O detentor pode ajustar qualquer célula antes de gerar o plano.
  */
 
