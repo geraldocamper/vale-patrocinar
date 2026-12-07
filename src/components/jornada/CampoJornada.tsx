@@ -121,6 +121,11 @@ export function CampoJornada({
               className={botao(v === o)}
             >
               {o}
+              {t?.descricoes?.[o] && (
+                <span className="mt-1 block text-xs font-normal text-neutral-600 dark:text-neutral-400">
+                  {t.descricoes[o]}
+                </span>
+              )}
             </button>
           ))}
         </div>

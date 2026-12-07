@@ -73,11 +73,46 @@ CBBS R$ 892.227 (−3,9 %), CBSquash R$ 265.028 (+9,6 %).
 Próximos passos: recalibração anual dos preços com fontes primárias; teste do multiplicador 3 e dos
 pesos por preços hedônicos contra contratos reais; comprovação das respostas de maior peso.
 
+### Decisões de 07/12/2026: tamanhos de mercado e lado da empresa
+
+1. **Tamanhos de mercado** (`src/lib/mercados.ts`). Cortes do autor, registrados como comentários
+   na lista "Abrangência" do questionário de 02/05/2023: Mercados Menores até 250 mil habitantes;
+   Médios de 250 mil a 900 mil; Grandes acima de 900 mil ou região metropolitana de metrópole;
+   Estadual = vários mercados locais de um estado; Regional = mais de um estado (até 5); Nacional =
+   mais de 5 estados de regiões diferentes; Internacional Restrito 2 a 4 países, Regional 5 a 74,
+   Amplo 75 ou mais; Global = todos os continentes (definição proposta, o comentário estava vazio).
+   IBGE, Censo 2022: 5.454 municípios até 250 mil (58,1 % da população), 100 entre 250 mil e 900 mil
+   (21,5 %), 16 acima de 900 mil (20,4 %), dos quais 13 são o centro de uma das 15 metrópoles do
+   REGIC 2018; as 15 metrópoles são as 15 praças de audiência de TV da tabela de transmissão.
+   Alternativa da literatura urbana: cidades médias de 100 mil a 500 mil (Ipea, Motta e Da Mata, 2009).
+2. **Lado da empresa** (`src/empresa/`). Questionário de patrocinador de 2023 (blocos 1.1 a 1.11),
+   com a mesma régua de abrangência do detentor para onde a marca atua e onde quer chegar (substitui
+   Municipal/Microrregião/Mesorregião; o IBGE trocou meso e microrregiões por regiões geográficas
+   intermediárias e imediatas em 2017).
+   - Mapa estratégico: coordenadas da aba "Desenho Macro"; marca = média dos fatores (Itaú: 3,875; 6,075).
+   - Aderência, na lógica Unimed 2015: estratégia (fatores da marca entregues, pesos ROC pela ordem;
+     Barron e Barrett, 1996), valores (atributos em comum), público (gerações e renda desejadas) e
+     território (10 no mesmo nível; −2,5 por nível abaixo; −1 por nível acima, mínimo 5).
+     Adequação = (2E + V + P + T) ÷ 5 − 0,5 × resistência; Aceitação = média de histórico, costume e
+     desejo dos públicos (Sim 1, Em parte 0,5, Não 0) × 10 − resistência. Quadrantes com corte em 5:
+     Focar investimentos, Rever estratégia, Repensar, Não investir. Sem dado, o componente sai da média.
+   - Investimentos cruzados (`src/empresa/cruzados.ts`): ativos da empresa × públicos do patrocinado,
+     em ordem de relevância para os fatores da marca; modelo do slide "Empreendedor Feito de Futuro"
+     (Itaú, 2024) e valor compartilhado (Porter e Kramer, 2011).
+   - A validar com o autor: pesos ROC, regra de território, corte 5 dos quadrantes e as 4 perguntas
+     de aceitação para uma única empresa (na Unimed eram respostas de 80 singulares).
+
 ## Referências
 
+- Barron, F. H.; Barrett, B. E. (1996). Decision quality using ranked attribute weights. *Management Science*, 42(11), 1515–1523.
+- Carrillat, F. A.; d'Astous, A.; Davoine, V. (2013). The sponsor-event geographical match as a dimension of event-sponsor fit. *Australasian Marketing Journal*, 21(4), 264–270.
 - Cornwell, T. B. (2020). *Sponsorship in Marketing: Effective Partnerships in Sports, Arts and Events* (2ª ed.). Routledge.
 - Crompton, J. L. (2004). Conceptualization and alternate operationalizations of the measurement of sponsorship effects on sport. *Leisure Studies*, 23(3), 267–281.
 - Meenaghan, T. (1991). The role of sponsorship in the marketing communications mix. *International Journal of Advertising*, 10(1), 35–47.
 - IBGE (2023). Censo Demográfico 2022: média de 2,79 moradores por domicílio (3,3 em 2010).
+- IBGE (2020). *Regiões de Influência das Cidades 2018*.
+- Motta, D.; Da Mata, D. (2009). A importância da cidade média. Ipea, *Desafios do Desenvolvimento*, 47.
+- Olson, E. L.; Thjømøe, H. M. (2011). Explaining and articulating the fit construct in sponsorship. *Journal of Advertising*, 40(1), 57–70.
+- Porter, M. E.; Kramer, M. R. (2011). Creating shared value. *Harvard Business Review*, 89(1/2), 62–77.
 - Rival IQ (2025). Social Media Industry Benchmark Report.
 - Rosen, S. (1974). Hedonic prices and implicit markets. *Journal of Political Economy*, 82(1), 34–55.

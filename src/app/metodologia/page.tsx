@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MEDIANAS_ENGAJAMENTO, METODOLOGIA_ATUAL, MORADORES_POR_DOMICILIO } from "@/motor";
-import { mesAno } from "@/lib/formato";
+import { inteiro, mesAno, percentual } from "@/lib/formato";
+import { MUNICIPIOS_POR_FAIXA, NIVEIS_ABRANGENCIA } from "@/lib/mercados";
 
 export const metadata: Metadata = { title: "Metodologia" };
 
@@ -51,7 +52,7 @@ const MUDANCAS: [string, string, string, string][] = [
   ],
   [
     "Ajustes de pontuação",
-    "Governança 5 pts (máx. 4); sustentabilidade 1 pt para \"nenhuma solução\"; posts a R$ 1; site sem multiplicador",
+    'Governança 5 pts (máx. 4); sustentabilidade 1 pt para "nenhuma solução"; posts a R$ 1; site sem multiplicador',
     "Governança 4 pts; escala de sustentabilidade de 0 a 4; posts só como ritmo; site × 3 × I_geral",
     "Coerência com o máximo declarado e com a memória de cálculo de cada preço.",
   ],
@@ -69,8 +70,8 @@ export default function Metodologia() {
       <header className="space-y-3">
         <h1 className="text-3xl font-semibold">Metodologia</h1>
         <p className="text-lg text-neutral-600 dark:text-neutral-400">
-          O valor justo de um patrocínio é o valor de mercado do que a propriedade esportiva entrega à marca, e não o custo
-          da propriedade dividido em cotas. Versão em uso: {METODOLOGIA_ATUAL.versao}.
+          O valor justo de um patrocínio é o valor de mercado do que a propriedade esportiva entrega à marca, e não o
+          custo da propriedade dividido em cotas. Versão em uso: {METODOLOGIA_ATUAL.versao}.
         </p>
       </header>
 
@@ -93,19 +94,21 @@ export default function Metodologia() {
         <h2 className="text-xl font-semibold">Como o valor é calculado</h2>
         <ol className="list-decimal space-y-2 pl-5">
           <li>
-            <strong>Entrega tangível.</strong> Pessoas, ações e receitas declaradas, cada uma com um preço de referência de
-            mercado (preços de {mesAno(METODOLOGIA_ATUAL.dataPrecos)}).
+            <strong>Entrega tangível.</strong> Pessoas, ações e receitas declaradas, cada uma com um preço de referência
+            de mercado (preços de {mesAno(METODOLOGIA_ATUAL.dataPrecos)}).
           </li>
           <li>
-            <strong>Qualidade intangível.</strong> 142 perguntas somam até 291 pontos em oito dimensões. O índice de cada
-            dimensão é a fração dos pontos possíveis.
+            <strong>Qualidade intangível.</strong> 142 perguntas somam até 291 pontos em oito dimensões. O índice de
+            cada dimensão é a fração dos pontos possíveis.
           </li>
           <li>
             <strong>Preço ajustado.</strong> Preço de referência × 3 × índice Geral; mais 20 % ou 50 % do preço quando o
-            aporte pode vir de lei de incentivo, porque parte do investimento sai de imposto devido e não do caixa da marca.
+            aporte pode vir de lei de incentivo, porque parte do investimento sai de imposto devido e não do caixa da
+            marca.
           </li>
           <li>
-            <strong>Valor por fator.</strong> Soma de quantidade × preço ajustado, multiplicada por (1 + índice do fator).
+            <strong>Valor por fator.</strong> Soma de quantidade × preço ajustado, multiplicada por (1 + índice do
+            fator).
           </li>
           <li>
             <strong>Valor justo.</strong> Soma dos fatores que a entidade escolhe como destaque (até três, mais os que
@@ -121,9 +124,7 @@ export default function Metodologia() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">O que mudou na v2.1</h2>
-        <p>
-          Revisão aprovada em 30/11/2026. Vale para novos valuations; os valuations entregues continuam na v2.0.
-        </p>
+        <p>Revisão aprovada em 30/11/2026. Vale para novos valuations; os valuations entregues continuam na v2.0.</p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-neutral-500">
@@ -153,18 +154,92 @@ export default function Metodologia() {
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>Confiabilidade das informações.</strong> Parte do valor tangível apoiada em números com fonte
-            informada (link ou documento): Alta a partir de 70 %, Média a partir de 40 %.
-            Respostas marcadas como “não sei” e perguntas fora da ramificação escolhida não entram no valor.
+            informada (link ou documento): Alta a partir de 70 %, Média a partir de 40 %. Respostas marcadas como “não
+            sei” e perguntas fora da ramificação escolhida não entram no valor.
           </li>
           <li>
-            <strong>Contrapartidas por cota.</strong> Espaços compartilhados (backdrop, site, materiais) são divididos na
-            proporção do percentual de cada cota; itens contáveis (placas, marcas no uniforme) vão um por marca, da cota
-            mais alta para a mais baixa, enquanto houver estoque; capacidades (ingressos, hospitalidade, diárias) são
-            repartidas na proporção da cota. Uniformes de passeio (40/33/27 %) e publiposts (6, 3, 2 e 1 por ano) seguem
-            pesos fixos, convenção de organização do método. O detentor pode ajustar qualquer célula antes de baixar o
-            plano.
+            <strong>Contrapartidas por cota.</strong> Espaços compartilhados (backdrop, site, materiais) são divididos
+            na proporção do percentual de cada cota; itens contáveis (placas, marcas no uniforme) vão um por marca, da
+            cota mais alta para a mais baixa, enquanto houver estoque; capacidades (ingressos, hospitalidade, diárias)
+            são repartidas na proporção da cota. Uniformes de passeio (40/33/27 %) e publiposts (6, 3, 2 e 1 por ano)
+            seguem pesos fixos, convenção de organização do método. O detentor pode ajustar qualquer célula antes de
+            baixar o plano.
           </li>
         </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold">Tamanhos de mercado</h2>
+        <p>
+          A abrangência diz até onde o projeto chega, em 10 níveis. Os três níveis locais seguem a população da cidade
+          (ou das cidades vizinhas atendidas, somadas). Os cortes são os da metodologia Vale Patrocinar (2023); o de 900
+          mil habitantes coincide, na prática, com as metrópoles da rede urbana do IBGE: 13 dos 16 municípios acima
+          desse corte são o centro de uma das 15 metrópoles do REGIC 2018.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-left text-neutral-500">
+              <tr className="border-b border-neutral-200 dark:border-neutral-800">
+                <th className="py-2 pr-4">Nível</th>
+                <th className="py-2 pr-4">Definição</th>
+                <th className="py-2">No Brasil (Censo 2022)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NIVEIS_ABRANGENCIA.map((n) => (
+                <tr key={n.opcao} className="border-b border-neutral-100 align-top dark:border-neutral-900">
+                  <td className="py-2 pr-4 font-medium">{n.opcao}</td>
+                  <td className="py-2 pr-4">{n.resumo}</td>
+                  <td className="py-2 text-neutral-600 dark:text-neutral-400">
+                    {n.nivel <= 3
+                      ? `${inteiro(MUNICIPIOS_POR_FAIXA[n.nivel - 1].municipios)} municípios, ${percentual(MUNICIPIOS_POR_FAIXA[n.nivel - 1].populacao)} da população`
+                      : ""}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          Para comparar: o Ipea chama de cidades médias as que têm de 100 mil a 500 mil habitantes (Motta e Da Mata,
+          2009). Esse corte serve a políticas urbanas. Para patrocínio, o corte de 900 mil separa melhor os mercados de
+          metrópole: as 15 metrópoles do IBGE são as mesmas 15 praças de audiência de TV usadas na pergunta sobre
+          transmissão.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold">O lado da empresa patrocinadora</h2>
+        <p>
+          A empresa responde ao questionário de patrocinador (perfil, DNA da marca, estratégia com até 4 dos 10 fatores
+          e o que quer receber em cada um). A partir daí, a ferramenta conduz a decisão em quatro passos, na lógica do
+          modelo feito para a Unimed (2015) e da apresentação ao Itaú (2024):
+        </p>
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>
+            <strong>Mapa estratégico.</strong> Cada fator tem uma posição fixa em um plano com quatro campos:
+            comunicação, relacionamento, reputação e retorno econômico direto. A marca fica na média dos fatores que
+            escolheu.
+          </li>
+          <li>
+            <strong>Mapa de aderência.</strong> Cada proposta recebe notas de 0 a 10 em estratégia (os fatores da marca
+            que ela entrega, com peso maior para os primeiros da lista, pelo método ROC de Barron e Barrett, 1996),
+            valores, público (gerações e renda desejadas) e território (nível de abrangência). Adequação = (2 ×
+            estratégia + valores + público + território) ÷ 5, menos metade da resistência interna. Aceitação = média de
+            três perguntas sobre histórico, costume e desejo dos públicos da empresa, menos a resistência. Estratégia,
+            público e território são dimensões de afinidade (fit) estudadas na literatura de patrocínio (Olson e
+            Thjømøe, 2011; Carrillat, d’Astous e Davoine, 2013). Corte dos quadrantes: 5.
+          </li>
+          <li>
+            <strong>Como investir.</strong> O que pedir em cada fator, o que falta, o que sobra (moeda de troca), preço
+            frente à verba e ao valor justo do plano, e cláusulas para os riscos marcados pela marca.
+          </li>
+          <li>
+            <strong>Investimentos cruzados.</strong> O que a empresa já faz (crédito, seguros, saúde, tecnologia,
+            produtos) cruzado com quem está ao redor do patrocinado (fãs, atletas, clubes da rede, comunidade), em ordem
+            de quanto ajuda a estratégia. É a lógica de valor compartilhado (Porter e Kramer, 2011).
+          </li>
+        </ol>
       </section>
 
       <section className="space-y-3">
@@ -186,13 +261,41 @@ export default function Metodologia() {
       <section className="space-y-2 text-sm">
         <h2 className="text-xl font-semibold">Referências</h2>
         <ul className="space-y-1 text-neutral-700 dark:text-neutral-300">
-          <li>AMEC (2020). Barcelona Principles 3.0. International Association for the Measurement and Evaluation of Communication.</li>
+          <li>
+            AMEC (2020). Barcelona Principles 3.0. International Association for the Measurement and Evaluation of
+            Communication.
+          </li>
+          <li>
+            Barron, F. H.; Barrett, B. E. (1996). Decision quality using ranked attribute weights. Management Science,
+            42(11), 1515–1523.
+          </li>
           <li>Brasil. Lei nº 11.438, de 29 de dezembro de 2006 (Lei de Incentivo ao Esporte).</li>
-          <li>Cornwell, T. B. (2020). Sponsorship in Marketing: Effective Partnerships in Sports, Arts and Events (2ª ed.). Routledge.</li>
-          <li>Crompton, J. L. (2004). Conceptualization and alternate operationalizations of the measurement of sponsorship effects on sport. Leisure Studies, 23(3), 267–281.</li>
-          <li>IBGE (2023). Censo Demográfico 2022.</li>
-          <li>Meenaghan, T. (1991). The role of sponsorship in the marketing communications mix. International Journal of Advertising, 10(1), 35–47.</li>
+          <li>
+            Carrillat, F. A.; d’Astous, A.; Davoine, V. (2013). The sponsor-event geographical match as a dimension of
+            event-sponsor fit. Australasian Marketing Journal, 21(4), 264–270.
+          </li>
+          <li>
+            Cornwell, T. B. (2020). Sponsorship in Marketing: Effective Partnerships in Sports, Arts and Events (2ª
+            ed.). Routledge.
+          </li>
+          <li>
+            Crompton, J. L. (2004). Conceptualization and alternate operationalizations of the measurement of
+            sponsorship effects on sport. Leisure Studies, 23(3), 267–281.
+          </li>
+          <li>Gartner (2025). CMO Spend Survey 2025.</li>
+          <li>IBGE (2020). Regiões de Influência das Cidades 2018 (REGIC).</li>
+          <li>IBGE (2023). Censo Demográfico 2022: população e domicílios, primeiros resultados.</li>
+          <li>
+            Meenaghan, T. (1991). The role of sponsorship in the marketing communications mix. International Journal of
+            Advertising, 10(1), 35–47.
+          </li>
+          <li>Motta, D.; Da Mata, D. (2009). A importância da cidade média. Ipea, Desafios do Desenvolvimento, 47.</li>
           <li>Nunnally, J. C.; Bernstein, I. H. (1994). Psychometric Theory (3ª ed.). McGraw-Hill.</li>
+          <li>
+            Olson, E. L.; Thjømøe, H. M. (2011). Explaining and articulating the fit construct in sponsorship. Journal
+            of Advertising, 40(1), 57–70.
+          </li>
+          <li>Porter, M. E.; Kramer, M. R. (2011). Creating shared value. Harvard Business Review, 89(1/2), 62–77.</li>
           <li>Rival IQ (2025). Social Media Industry Benchmark Report.</li>
           <li>Rosen, S. (1974). Hedonic prices and implicit markets. Journal of Political Economy, 82(1), 34–55.</li>
           <li>Sissors, J. Z.; Baron, R. B. (2010). Advertising Media Planning (7ª ed.). McGraw-Hill.</li>

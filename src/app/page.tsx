@@ -23,7 +23,7 @@ export default function Inicio() {
         <Cartao
           href="/empresa"
           titulo="Sou empresa patrocinadora"
-          texto="Informe seus objetivos estratégicos e o orçamento. Veja as propriedades que mais entregam naquilo que importa para a sua marca."
+          texto="Defina a estratégia da sua marca, compare as propostas que recebe no mapa de aderência e encontre investimentos que vão além da cota."
           acao="Encontrar propriedades"
         />
       </section>
@@ -41,7 +41,11 @@ export default function Inicio() {
       </section>
 
       <p className="text-sm text-neutral-500">
-        Entenda <Link href="/metodologia" className="underline">a metodologia e suas fontes</Link>.
+        Entenda{" "}
+        <Link href="/metodologia" className="underline">
+          a metodologia e suas fontes
+        </Link>
+        .
       </p>
     </div>
   );
