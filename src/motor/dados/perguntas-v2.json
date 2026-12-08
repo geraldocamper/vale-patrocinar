@@ -1,0 +1,2210 @@
+[
+ {
+  "codigo": "2.01.01",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "COMO VOCÊ SE DEFINE ENQUANTO INSTITUIÇÃO?",
+  "explicacao": "Escolha 1 opção que melhor define a sua atividade esportiva.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.02",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAIS SÃO OS ATRIBUTOS QUE A SUA ENTIDADE MAIS VALORIZA? Opção 1",
+  "explicacao": "Escolha até 3 atributos que considera importante para a sua entidade.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.03",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAIS SÃO OS ATRIBUTOS QUE A SUA ENTIDADE MAIS VALORIZA? Opção 2",
+  "explicacao": "Escolha até 3 atributos que considera importante para a sua entidade.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.04",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAIS SÃO OS ATRIBUTOS QUE A SUA ENTIDADE MAIS VALORIZA? Opção 3",
+  "explicacao": "Escolha até 3 atributos que considera importante para a sua entidade.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.05",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL O TIPO DE PÚBLICO, EM TERMOS DE FAIXA-ETÁRIA, QUE MAIS SE RELACIONA COM A SUA ENTIDADE ATUALMENTE? Opção 1",
+  "explicacao": "Escolha até 2 grupos de gerações, conforme suas respectivas características.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.06",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL O TIPO DE PÚBLICO, EM TERMOS DE FAIXA-ETÁRIA, QUE MAIS SE RELACIONA COM A SUA ENTIDADE ATUALMENTE? Opção 2",
+  "explicacao": "Escolha até 2 grupos de gerações, conforme suas respectivas características.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.07",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL O TIPO DE PÚBLICO, EM TERMOS DE RENDA FAMILIAR, QUE MAIS SE RELACIONA COM A SUA ENTIDADE ATUALMENTE? Opção 1",
+  "explicacao": "Escolha até 2 grupos de renda, conforme suas respectivas características.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.08",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL O TIPO DE PÚBLICO, EM TERMOS DE RENDA FAMILIAR,  QUE MAIS SE RELACIONA COM A SUA ENTIDADE ATUALMENTE? Opção 2",
+  "explicacao": "Escolha até 2 grupos de renda, conforme suas respectivas características.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.09",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL(IS) A(S) MODALIDADE(S) QUE COMPÕE O SEU PROJETO ESPORTIVO?",
+  "explicacao": "Escolha a(s) modalidade(s) que fazem parte do seu projeto esportivo e que são objeto do patrocínio.",
+  "maximo": 10,
+  "regra": {
+   "tipo": "modalidade"
+  }
+ },
+ {
+  "codigo": "2.01.10",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "APRESENTE UM DESCRITIVO RESUMIDO DA SUA PROPRIEDADE ESPORTIVA:",
+  "explicacao": "Defina de forma bem resumida quem é a sua propriedade esportiva em, no máximo, 280 caracteres. Exemplos: (1) Somos o clube com a maior torcida do Estado; (2) Nossa associação impacta crianças em situação de vulnerabilidade social; (3) Sou um atleta multicampeão brasileiro e com 2 títulos continentais; (4) Realizamos um evento único e marcante para todos os praticantes da nossa modalidade.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.11",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "HÁ QUANTAS EDIÇÕES / TEMPORADAS QUE A SUA ENTIDADE DESENVOLVE A SUA ATIVIDADE ESPORTIVA?",
+  "explicacao": "Informe, em anos, o tempo de atividade ininterrupta em que a atividade a qual está pleiteando patrocínio existe.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "faixas",
+   "faixas": [
+    [
+     30,
+     5
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "codigo": "2.01.12",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL A ABRANGÊNCIA DO SEU PROJETO?",
+  "explicacao": "Informe o tamanho de mercado que o seu projeto deverá atingir em 1 temporada, principalmente.",
+  "maximo": 10,
+  "regra": {
+   "tipo": "tabela",
+   "tabela": "abrangencia"
+  }
+ },
+ {
+  "codigo": "2.01.13",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "A SUA ENTIDADE ESPORTIVA POSSUI DOMINÂNCIA EM ALGUM TERRITÓRIO?",
+  "explicacao": "Informe se a entidade esportiva lidera ou está entre as mais bem classificadas em determinada região de abrangência.",
+  "maximo": 10,
+  "regra": {
+   "tipo": "tabela",
+   "tabela": "dominancia"
+  }
+ },
+ {
+  "codigo": "2.01.14",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "DESCREVA O STATUS DE ATUAÇÃO NA REGIÃO DE ABRANGÊNCIA DA ENTIDADE ESPORTIVA:",
+  "explicacao": "Descreva como a entidade esportiva atua em determinada área de abrangência em que é dominante. Exemplo: (1) Somos a equipe mais vencedora da Cidade/UF; (2) Temos o maior evento do estado na modalidade; (3) Sou a atleta mais vencedora na minha categoria nas Américas.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.15",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "NO TOTAL, A SUA ENTIDADE POSSUI QUANTOS FUNCIONÁRIOS / COLABORADORES?",
+  "explicacao": "Informe a quantidade de pessoas que trabalham regularmente na sua entidade, seja de contratados ou terceirizados.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "faixas",
+   "faixas": [
+    [
+     250,
+     5
+    ],
+    [
+     200,
+     4
+    ],
+    [
+     150,
+     3
+    ],
+    [
+     50,
+     2
+    ],
+    [
+     9,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "codigo": "2.01.16",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "SUA ENTIDADE ESTÁ PREPARADA E APTA A REALIZAR EXPERIMENTAÇÕES E APRESENTAÇÃO DE NOVIDADES DE SEUS PATROCINADORES?",
+  "explicacao": "Considerar as possibilidades de ações em conjunto com as atividades esportivas finalísticas da sua entidade em termos de pesquisa e desenvolvimento.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.17",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "SUA ENTIDADE PERMITE A ABERTURA DE INSTALAÇÕES PARA TER LABORATÓRIOS DE TESTES DE SEUS PATROCINADORES?",
+  "explicacao": "Considerar as possibilidades de ações em conjunto com as atividades esportivas finalísticas da sua entidade em termos de pesquisa e desenvolvimento.",
+  "maximo": 2,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 2
+  }
+ },
+ {
+  "codigo": "2.01.18",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "SUA ENTIDADE ESTÁ ABERTA A DISPONIBILIZAR RECURSOS HUMANOS PARA TESTAR TECNOLOGIAS DE SEUS PATROCINADORES?",
+  "explicacao": "Considerar as possibilidades de ações em conjunto com as atividades esportivas finalísticas da sua entidade em termos de pesquisa e desenvolvimento.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 4
+  }
+ },
+ {
+  "codigo": "2.01.19",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "SUA ENTIDADE POSSUI EQUIPE MULTIDISCIPLINAR QUALIFICADA PARA A TROCA DE EXPERIÊNCIAS QUE FORTALEÇAM INICIATIVAS DE SEUS PATROCINADORES?",
+  "explicacao": "Considerar as possibilidades de ações em conjunto com as atividades esportivas finalísticas da sua entidade em termos de pesquisa e desenvolvimento.",
+  "maximo": 8,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 8
+  }
+ },
+ {
+  "codigo": "2.01.20",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL É O @ DO X OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar o @ corretamente, conforme o endereço da referida rede social.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.21",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL É O @ DO FACEBOOK OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar o @ corretamente, conforme o endereço da referida rede social.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.22",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL É O @ DO INSTAGRAM OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar o @ corretamente, conforme o endereço da referida rede social.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.23",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL É O @ DO TIK TOK OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar o @ corretamente, conforme o endereço da referida rede social.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.24",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL É O @ DO YOUTUBE OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar o @ corretamente, conforme o endereço da referida rede social.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.25",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL É O @ DO TWITCH TV OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar o @ corretamente, conforme o endereço da referida rede social.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.26",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL É O @ DO FLICKR OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar o @ corretamente, conforme o endereço da referida rede social.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.27",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "É POSSÍVEL DEDUZIR IMPOSTO PARA FINANCIAR O SEU PROJETO POR MEIO DO PATROCÍNIO?",
+  "explicacao": "Informar se a sua propriedade esportiva possui o projeto aprovado e apto para captação por meio de dedução de imposto, via leis de incentivo, Federal, Estadual e/ou Municipal.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.28",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "QUAL(IS) A(S) LEI(S) DE INCENTIVO É POSSÍVEL DEDUZIR IMPOSTO EM PROL DO SEU PROJETO?",
+  "explicacao": "Informar o âmbito das leis em que o seu projeto está aprovado.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.01.29",
+  "categoria": "geral",
+  "classificacao": "tangivel",
+  "texto": "QUAL O VALOR QUE A SUA ENTIDADE ESPORTIVA PRETENDE CAPTAR POR MEIO DA LEI DE INCENTIVO?",
+  "explicacao": "Informar o valor total que pretende captar para o projeto por meio de dedução de imposto das empresas.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "reais",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "-",
+   "justificativa": "Valor de transferência para fins de identificação da lei de incentivo"
+  }
+ },
+ {
+  "codigo": "2.01.30",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "O QUE MELHOR VOCÊ PODE OFERECER PARA UMA MARCA PATROCINADORA? Opção 1",
+  "explicacao": "Escolha até 3 entre os 7 fatores que melhor combinam com aquilo que você espera no patrocínio.",
+  "maximo": 32,
+  "regra": {
+   "tipo": "tabela",
+   "tabela": "estrategia"
+  }
+ },
+ {
+  "codigo": "2.01.31",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "O QUE MELHOR VOCÊ PODE OFERECER PARA UMA MARCA PATROCINADORA? Opção 2",
+  "explicacao": "Escolha até 3 entre os 7 fatores que melhor combinam com aquilo que você espera no patrocínio.",
+  "maximo": 15,
+  "regra": {
+   "tipo": "tabela",
+   "tabela": "estrategia"
+  }
+ },
+ {
+  "codigo": "2.01.32",
+  "categoria": "geral",
+  "classificacao": "intangivel",
+  "texto": "O QUE MELHOR VOCÊ PODE OFERECER PARA UMA MARCA PATROCINADORA? Opção 3",
+  "explicacao": "Escolha até 3 entre os 7 fatores que melhor combinam com aquilo que você espera no patrocínio.",
+  "maximo": 10,
+  "regra": {
+   "tipo": "tabela",
+   "tabela": "estrategia"
+  }
+ },
+ {
+  "codigo": "2.02.01",
+  "categoria": "endomarketing",
+  "classificacao": "intangivel",
+  "texto": "PARA ENTREGA DE ENDOMARKETING, QUAIS SÃO SUAS POSSIBILIDADES DE CONTRAPARTIDA? Opção 1",
+  "explicacao": "Escolha até 3 ações que você considera ter capacidade de atendimento para entregar de contrapartida para a marca patrocinadora potencializar as relações com colaboradores, fornecedores ou acionistas por meio do patrocínio.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.02.02",
+  "categoria": "endomarketing",
+  "classificacao": "intangivel",
+  "texto": "PARA ENTREGA DE ENDOMARKETING, QUAIS SÃO SUAS POSSIBILIDADES DE CONTRAPARTIDA? Opção 2",
+  "explicacao": "Escolha até 3 ações que você considera ter capacidade de atendimento para entregar de contrapartida para a marca patrocinadora potencializar as relações com colaboradores, fornecedores ou acionistas por meio do patrocínio.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.02.03",
+  "categoria": "endomarketing",
+  "classificacao": "intangivel",
+  "texto": "PARA ENTREGA DE ENDOMARKETING, QUAIS SÃO SUAS POSSIBILIDADES DE CONTRAPARTIDA? Opção 3",
+  "explicacao": "Escolha até 3 ações que você considera ter capacidade de atendimento para entregar de contrapartida para a marca patrocinadora potencializar as relações com colaboradores, fornecedores ou acionistas por meio do patrocínio.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.02.04",
+  "categoria": "endomarketing",
+  "classificacao": "tangivel",
+  "texto": "PARA ENTREGA DE ENDOMARKETING, QUAL O MÁXIMO DE PESSOAS QUE CONSEGUE ATENDER EM UMA ÚNICA AÇÃO EXCLUSIVA PARA PATROCINADORES?",
+  "explicacao": "Informar o número total de pessoas que é capaz de atender em uma ação, considerando um período de até 3 horas.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 80,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo de R$ 80,00 per capita (com base no custo médio de treinamento de recursos humanos = equivalente a 2 horas de treinamento...). Fonte: https://valor.globo.com/carreira/recursos-humanos/noticia/2018/12/06/empresas-optam-por-treinamentos-operacionais.ghtml"
+  }
+ },
+ {
+  "codigo": "2.02.05",
+  "categoria": "endomarketing",
+  "classificacao": "tangivel",
+  "texto": "PARA ENTREGA DE ENDOMARKETING, QUANTAS AÇÕES EXCLUSIVA PARA PATROCINADORES É POSSÍVEL REALIZAR EM UM ANO?",
+  "explicacao": "Informar o número de ações de endomarketing que seja possível entregar ao longo de um ano, de acordo com a sua estrutura.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 5000,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Valor por ação estimado, ligado à organização e operação de uma entrega de endomarketing pela propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.03.01",
+  "categoria": "comunidade",
+  "classificacao": "intangivel",
+  "texto": "PARA ENTREGA DE ENVOLVIMENTO DA COMUNIDADE, SUA PROPRIEDADE ESPORTIVA POSSUI UM PROGRAMA DE CRM (COM MEMBROS ASSOCIADOS OU SIMILAR)?",
+  "explicacao": "Informe \"SIM\" caso possua um sistema de sócio-torcedor ou meio de filiação de membros.",
+  "maximo": 2,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 2
+  }
+ },
+ {
+  "codigo": "2.03.02",
+  "categoria": "comunidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS ASSOCIADOS, MEMBROS OU SÓCIO-TORCEDOR POSSUI ATUALMENTE?",
+  "explicacao": "Considerar o número de pessoas ativas.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 12,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo estimado por associado/membro da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.03.03",
+  "categoria": "comunidade",
+  "classificacao": "intangivel",
+  "texto": "PARA ENTREGA DE ENVOLVIMENTO DA COMUNIDADE, SUA PROPRIEDADE ESPORTIVA POSSUI LOCAL QUE PERMITA A DISTRIBUIÇÃO DE AMOSTRAS DE PRODUTOS OU BRINDES DE PATROCINADORES?",
+  "explicacao": "Informe \"SIM\" caso possua áreas de boa visibilidade e fluxo de pessoas em local de competição (estádio, ginásio, arena, pista, piscina etc.) para que patrocinadores possam distribuir amostras de seus produtos ou brindes.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 4
+  }
+ },
+ {
+  "codigo": "2.03.04",
+  "categoria": "comunidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PESSOAS ESTIVERAM PRESENTES EM EVENTOS/JOGOS DE SEU DOMÍNIO (MANDO OU ORGANIZAÇÃO)?",
+  "explicacao": "Considerar a soma total de eventos ou jogos ao longo de 1 temporada.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo estimado por pessoa que participa de eventos/jogos da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.03.05",
+  "categoria": "comunidade",
+  "classificacao": "tangivel",
+  "texto": "QUAL A SUA COTA MÁXIMA DE DISTRIBUIÇÃO DE INGRESSOS COMUNS POR JOGO (OU EVENTO) PARA PATROCINADORES?",
+  "explicacao": "Informe a quantidade de ingressos comuns que a sua entidade está disposta a distribuir para patrocinadores.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 20,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo estimado de um valor de ingresso para evento"
+  }
+ },
+ {
+  "codigo": "2.03.06",
+  "categoria": "comunidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS JOGOS OU EVENTOS DA ENTIDADE, POR TEMPORADA, É POSSÍVEL CONSIDERAR PARA FINS DE RELACIONAMENTO COM FÃS E PATROCINADORES?",
+  "explicacao": "Informe a quantidade de jogos ou eventos que a sua entidade possui controle de distribuição de ingressos e/ou relacionamento com fãs/praticantes.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 1000,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por evento/jogo realizado"
+  }
+ },
+ {
+  "codigo": "2.03.08",
+  "categoria": "comunidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PESSOAS VISITARAM O MUSEU OFICIAL DA SUA ENTIDADE NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar a soma de pessoas que registraram presença no museu oficial.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 5,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por pessoa que visita o museu da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.03.09",
+  "categoria": "comunidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS EVENTOS ESPECIAIS A SUA ENTIDADE REALIZOU NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar eventos/ações de engajamento de fãs/praticantes que não estejam ligados a atividades esportivas regulares.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 2000,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por evento especial"
+  }
+ },
+ {
+  "codigo": "2.03.10",
+  "categoria": "comunidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PESSOAS ESTIVERAM PRESENTES EM EVENTOS ESPECIAIS DA SUA ENTIDADE NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar eventos/ações de engajamento de fãs/praticantes que não estejam ligados a atividades esportivas regulares.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 1.2,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo estimado por pessoa que participa de evento especial da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.03.11",
+  "categoria": "comunidade",
+  "classificacao": "intangivel",
+  "texto": "REALIZA AÇÕES DE VISITA A INSTALAÇÕES ESPORTIVAS OFICIAIS DA SUA ENTIDADE?",
+  "explicacao": "Considerar ações que permitam a visita a infraestrutura de treinamento de forma periódica e sistemática, como ação promocional.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 4
+  }
+ },
+ {
+  "codigo": "2.03.12",
+  "categoria": "comunidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PESSOAS VISITARAM AS INSTALAÇÕES ESPORTIVAS OFICIAIS DA ENTIDADE?",
+  "explicacao": "Considerar ações que permitam a visita a infraestrutura de treinamento de forma periódica e sistemática, como ação promocional.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 5,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por pessoa que visita as instalações da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.03.13",
+  "categoria": "comunidade",
+  "classificacao": "intangivel",
+  "texto": "A INSTALAÇÃO ESPORTIVA PARA JOGOS OU EVENTOS POSSUI TELÃO DE ALTA DEFINIÇÃO PARA DIVULGAÇÃO DE PATROCINADORES DURANTE OS JOGOS OU EVENTOS?",
+  "explicacao": "Considerar a detenção do direito de expor patrocinadores próprios em telão durante jogos ou eventos da sua entidade esportiva.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 5
+  }
+ },
+ {
+  "codigo": "2.03.14",
+  "categoria": "comunidade",
+  "classificacao": "intangivel",
+  "texto": "A INSTALAÇÃO ESPORTIVA PARA JOGOS OU EVENTOS POSSUI SISTEMA DE SOM DE QUALIDADE PARA DIVULGAÇÃO DE PATROCINADORES DURANTE OS JOGOS OU EVENTOS?",
+  "explicacao": "Considerar a detenção do direito de expor patrocinadores próprios em sistema de som durante jogos ou eventos da sua entidade esportiva.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 4
+  }
+ },
+ {
+  "codigo": "2.03.15",
+  "categoria": "comunidade",
+  "classificacao": "intangivel",
+  "texto": "SUA INSTALAÇÃO ESPORTIVA POSSUI AMPLA REDE DE CONEXÃO PARA ACESSO LIVRE POR TODOS OS PRESENTES?",
+  "explicacao": "Considerar rede wi-fi livre para praticantes e/ou espectadores ao longo do(s) evento(s)/projeto(s).",
+  "maximo": 3,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 3
+  }
+ },
+ {
+  "codigo": "2.04.01",
+  "categoria": "esg",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS CRIANÇAS/ADOLESCENTES, ATÉ 17 ANOS, PARTICIPARAM DE ATIVIDADE DE CONTRATURNO ESCOLAR OFERECIDA PELA SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar a quantidade de crianças/adolescentes que participam de atividades de contraturno escolar oferecidas pela entidade esportiva (média mensal).",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 200,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo estimado por criança/adolescente envolvido no projeto, multiplicado por 10 meses. Balizado pelo custo mensal de atividades de turno integral por hora/aula, com até 4 horas semanais - média nacional de R$ 9.886,64 por aluno por ano para turno integral no ensino fundamental; referente a 35 horas semanais de aula e 40 semanas por ano. Portanto, foi feita uma digressão para atividades de contraturno de 4 horas semanais para atividades esportivas, com as mesmas 40 semanas por ano, chegando-se em um valor anual. https://www.gov.br/fnde/pt-br/acesso-a-informacao/acoes-e-programas/financiamento/fundeb/legislacao/2025/portaria-interministerial-mec-mf-no-5-de-28-de-agosto-de-2025/view#:~:text=Altera%20a%20Portaria%20Interministerial%20MEC,30%20de%20abril%20de%202025. Para fins de patrocínio, houve multiplicação de 2,79 vezes - equivalente à média de moradores por residência no Brasil (conforme censo IBGE 2022), para encontrar o número de pessoas impactadas."
+  }
+ },
+ {
+  "codigo": "2.04.02",
+  "categoria": "esg",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PESSOAS A SUA ENTIDADE IMPACTOU EM AÇÕES SOCIAIS PERIÓDICAS?",
+  "explicacao": "Considerar as ações realizadas com finalidade social, com perspectiva de auxílio às pessoas do entorno da propriedade esportiva, de campanhas em conjunto com o poder público local e/ou ações sociais temáticas.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 20,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo estimado por pessoas impactadas em ações sociais periódicas"
+  }
+ },
+ {
+  "codigo": "2.04.03",
+  "categoria": "esg",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PESSOAS A SUA ENTIDADE IMPACTOU EM AÇÕES AMBIENTAIS PERIÓDICAS?",
+  "explicacao": "Considerar as ações realizadas com finalidade ambiental, com perspectiva de apoio a causas ligadas ao meio-ambiente, redução de impactos ambientais e/ou compensação.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 20,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo estimado por pessoas impactadas em ações ambientais periódicas"
+  }
+ },
+ {
+  "codigo": "2.04.04",
+  "categoria": "esg",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PESSOAS A SUA ENTIDADE IMPACTOU EM AÇÕES CULTURAIS PERIÓDICAS?",
+  "explicacao": "Considerar as ações realizadas com finalidade cultural, com perspectiva de apoio à cultura local combinada com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 20,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo estimado por pessoas impactadas em ações culturais periódicas"
+  }
+ },
+ {
+  "codigo": "2.04.05",
+  "categoria": "esg",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PESSOAS A SUA ENTIDADE IMPACTOU EM AÇÕES EDUCACIONAIS PERIÓDICAS?",
+  "explicacao": "Considerar as ações realizadas com finalidade educacional, com perspectiva de apoio à educação local, visitas a escolas, doações etc., ligadas à propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 20,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo estimado por pessoas impactadas em ações educacionais periódicas"
+  }
+ },
+ {
+  "codigo": "2.04.06",
+  "categoria": "esg",
+  "classificacao": "intangivel",
+  "texto": "POSSUI ALGUM RECONHECIMENTO POR PRÁTICAS AMBIENTAIS, QUE TENHA GERADO UMA CERTIFICAÇÃO À ENTIDADE NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar prêmios e/ou reconhecimento por boas práticas em relação ao meio-ambiente.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 4
+  }
+ },
+ {
+  "codigo": "2.04.07",
+  "categoria": "esg",
+  "classificacao": "intangivel",
+  "texto": "POSSUI ALGUM RECONHECIMENTO POR PRÁTICAS DE GOVERNANÇA, QUE TENHA GERADO UMA CERTIFICAÇÃO À ENTIDADE NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar prêmios e/ou reconhecimento por boas práticas em relação à governança.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 5
+  }
+ },
+ {
+  "codigo": "2.04.08",
+  "categoria": "esg",
+  "classificacao": "intangivel",
+  "texto": "EM UM GRAU DE SUSTENTABILIDADE, COMO VOCÊ CLASSIFICARIA AS INSTALAÇÕES DA SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Considerar valor de 1 a 4, sendo que 1 indica que a instalação não tem nenhuma solução de sustentabilidade e 4 que possui as soluções mais modernas em matéria de sustentabilidade (reuso de água, coleta de água da chuva, uso de energia solar etc.).",
+  "maximo": 4,
+  "regra": {
+   "tipo": "direto"
+  }
+ },
+ {
+  "codigo": "2.04.09",
+  "categoria": "esg",
+  "classificacao": "intangivel",
+  "texto": "A SUA ENTIDADE ESPORTIVA POSSUI PROGRAMAS DE RECICLAGEM?",
+  "explicacao": "Considerar valor de 1 a 4, sendo que 1 indica que a entidade não tem nenhuma solução de reciclagem e 4 que possui as soluções mais modernas em matéria de reciclagem (coleta seletiva, compostagem, uso de utensílios não descartáveis etc.).",
+  "maximo": 4,
+  "regra": {
+   "tipo": "direto"
+  }
+ },
+ {
+  "codigo": "2.04.10",
+  "categoria": "esg",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS NÚCLEOS GRATUITOS DE ATIVIDADE DE CONTRATURNO ESCOLAR A SUA ENTIDADE ESPORTIVA APOIA OU DESENVOLVE?",
+  "explicacao": "Informar a quantidade de núcleos que a entidade esportiva apoia e financia, com oferta gratuita a pessoas em situação de vulnerabilidade social de no mínimo 4 horas semanais.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 2000,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo estimado de implantação inicial de núcleos de contraturno e repercussões de lançamento/divulgação"
+  }
+ },
+ {
+  "codigo": "2.05.01",
+  "categoria": "receitas",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI O FATURAMENTO BRUTO EM VENDA DE PRODUTOS LICENCIADOS NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar o total arrecadado com a venda de produtos oficiais licenciados.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "reais",
+  "idvp": {
+   "base": 0.1,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID de 10% sobre o valor de faturamento em licenciamento",
+   "justificativa": "Cálculo projetado como referência do que impacta em patrocinadores a partir do consumo de produtos licenciados oficiais frente aos royalties gerados"
+  }
+ },
+ {
+  "codigo": "2.05.02",
+  "categoria": "receitas",
+  "classificacao": "intangivel",
+  "texto": "REALIZA PESQUISA SOBRE CONSUMO DE FÃS/PRATICANTES AO MENOS UMA VEZ POR ANO?",
+  "explicacao": "Informar se realiza pesquisa de identificação de consumo entre fãs e/ou praticantes para verificar afinidade com marcas.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 4
+  }
+ },
+ {
+  "codigo": "2.05.03",
+  "categoria": "receitas",
+  "classificacao": "intangivel",
+  "texto": "REALIZA PESQUISA SOBRE INTENÇÃO DE COMPRA DE MARCAS POR FÃS/PRATICANTES AO MENOS UMA VEZ POR ANO?",
+  "explicacao": "Informar se realiza pesquisa de intenção de compra entre fãs e/ou praticantes para verificar afinidade com marcas.",
+  "maximo": 7,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 7
+  }
+ },
+ {
+  "codigo": "2.05.04",
+  "categoria": "receitas",
+  "classificacao": "intangivel",
+  "texto": "REALIZA CAMPANHAS PERIÓDICAS DE MARCAS PARCEIRAS/PATROCINADORAS PARA FIDELIZAÇÃO DE SEUS FÃS/PRATICANTES?",
+  "explicacao": "Informar se realiza campanhas periódicas para buscar transferir a fidelidade à sua entidade em prol das marcas patrocinadoras.",
+  "maximo": 10,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 10
+  }
+ },
+ {
+  "codigo": "2.05.05",
+  "categoria": "receitas",
+  "classificacao": "intangivel",
+  "texto": "POSSUI PLATAFORMA DIGITAL PARA MONITORAR A GERAÇÃO DE LEADS DE SEUS FÃS/PRATICANTES EM PROL DE EMPRESAS PATROCINADORAS?",
+  "explicacao": "Informar se usa ferramentas de tecnologia capazes de monitorar a geração de leads e conversão em funil de vendas em prol de patrocinadores da sua entidade.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 4
+  }
+ },
+ {
+  "codigo": "2.05.06",
+  "categoria": "receitas",
+  "classificacao": "intangivel",
+  "texto": "A SUA ENTIDADE POSSUI CONTROLE SOBRE A INCLUSÃO DE MEIOS PARA A IMPLEMENTAÇÃO DE PONTOS DE VENDA EM PROL DE PATROCINADORES?",
+  "explicacao": "Informar caso tenha, em recinto esportivo ou local de eventos, possibilidade de disponibilizar espaço para a instalação de loja, quiosque ou direito de exclusividade sobre venda de determinados produtos/serviços.",
+  "maximo": 2,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 2
+  }
+ },
+ {
+  "codigo": "2.05.07",
+  "categoria": "receitas",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PESSOAS ESTIVERAM PRESENTES EM EVENTOS/JOGOS DE SEU DOMÍNIO (MANDO OU ORGANIZAÇÃO)?",
+  "explicacao": "Considerar a soma total de eventos ou jogos ao longo de 1 temporada.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 12,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por pessoas impactadas em eventos/jogos da propriedade esportiva, com respectivo potencial de consumo médio em dia de evento/jogo"
+  }
+ },
+ {
+  "codigo": "2.05.08",
+  "categoria": "receitas",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS JOGOS OU EVENTOS DA ENTIDADE, POR TEMPORADA, É POSSÍVEL CONSIDERAR PARA FINS DE POSSIBILIDADES DE VENDA PARA CONSUMIDORES FINAIS?",
+  "explicacao": "Informe a quantidade de jogos ou eventos que a sua entidade possui controle para inclusão de parceiros que queiram realizar venda direta para consumidores ou ter exclusividade de categoria.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 1000,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado pela lógica de comercialização de espaços em eventos/jogos da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.05.09",
+  "categoria": "receitas",
+  "classificacao": "intangivel",
+  "texto": "QUAIS SEGMENTOS DE PRODUTOS/SERVIÇOS A SUA ENTIDADE PODE OFERECER POSSIBILIDADE DE VENDA E/OU EXCLUSIVIDADE DE VENDA DE CATEGORIA/MARCA?",
+  "explicacao": "Informe os segmentos que entende ser possível uma venda direta em jogos ou eventos da sua entidade em prol de patrocinadores.",
+  "maximo": 1,
+  "regra": {
+   "tipo": "preenchido",
+   "pontos": 1
+  }
+ },
+ {
+  "codigo": "2.06.01",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS INSCRITOS A SUA ENTIDADE ESPORTIVA TEM EM CANAL NO YOUTUBE?",
+  "explicacao": "Informar o número de inscritos no YouTube. Caso não tenha canal no YouTube, informar \"0\".",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.02,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,01 por seguidor. Escalonado conforme ranking de uso de redes sociais pelos brasileiros: https://www.rdstation.com/blog/marketing/redes-sociais-mais-usadas-no-brasil/"
+  }
+ },
+ {
+  "codigo": "2.06.02",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS VÍDEOS FORAM PUBLICADOS NO CANAL DE YOUTUBE DE SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar o número de vídeos publicados no YouTube. Caso não tenha canal no YouTube, informar \"0\".",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de frequência/ritmo em redes sociais"
+  }
+ },
+ {
+  "codigo": "2.06.03",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI O ALCANCE TOTAL DE VISUALIZAÇÕES NO CANAL DE YOUTUBE DE SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar o número de visualizações no YouTube. Caso não tenha canal no YouTube, informar \"0\".",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.05,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,05 por visualização. Piso de pagamento de publicidade no YouTube"
+  }
+ },
+ {
+  "codigo": "2.06.04",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS INSCRITOS A SUA ENTIDADE ESPORTIVA TEM EM CANAL NO TWITCH TV?",
+  "explicacao": "Informar o número de inscritos no Twitch TV. Caso não tenha canal no Twitch TV, informar \"0\".",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.01,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,01 por seguidor. Escalonado conforme ranking de uso de redes sociais pelos brasileiros: https://www.rdstation.com/blog/marketing/redes-sociais-mais-usadas-no-brasil/"
+  }
+ },
+ {
+  "codigo": "2.06.05",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS VÍDEOS FORAM PUBLICADOS NO CANAL DE TWITCH TV DE SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar o número de vídeos publicados no Twitch TV. Caso não tenha canal no Twitch TV, informar \"0\".",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de frequência/ritmo em redes sociais"
+  }
+ },
+ {
+  "codigo": "2.06.06",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI O ALCANCE TOTAL DE VISUALIZAÇÕES NO CANAL DE TWITCH TV DE SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar o número de visualizações no Twitch TV. Caso não tenha canal no Twitch TV, informar \"0\".",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.05,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,05 por visualização. Piso de pagamento de publicidade no YouTube"
+  }
+ },
+ {
+  "codigo": "2.06.07",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS INSCRITOS A SUA ENTIDADE ESPORTIVA TEM EM CANAL EM OUTRA PLATAFORMA DE VÍDEO?",
+  "explicacao": "Informar o número de inscritos em Outro Canal. Caso não tenha canal em Outro Canal, informar \"0\".",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.01,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,01 por seguidor. Escalonado conforme ranking de uso de redes sociais pelos brasileiros: https://www.rdstation.com/blog/marketing/redes-sociais-mais-usadas-no-brasil/"
+  }
+ },
+ {
+  "codigo": "2.06.08",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS VÍDEOS FORAM PUBLICADOS EM CANAL DE OUTRA PLATAFORMA DE VÍDEO DE SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar o número de vídeos publicados em Outro Canal. Caso não tenha canal em Outro Canal, informar \"0\".",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de frequência/ritmo em redes sociais"
+  }
+ },
+ {
+  "codigo": "2.06.09",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI O ALCANCE TOTAL DE VISUALIZAÇÕES NO CANAL EM OUTRA PLATAFORMA DE VÍDEO DE SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar o número de visualizações em Outro Canal. Caso não tenha canal em Outro Canal, informar \"0\".",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.05,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,05 por visualização. Piso de pagamento de publicidade no YouTube"
+  }
+ },
+ {
+  "codigo": "2.06.10",
+  "categoria": "digital",
+  "classificacao": "intangivel",
+  "texto": "SUA ENTIDADE ESPORTIVA POSSUI EQUIPE ESPECIALIZADA EM PRODUÇÃO DE CONTEÚDO EXCLUSIVO?",
+  "explicacao": "Informar se a sua entidade esportiva possui equipe própria ou terceirizada dedicada exclusivamente à produção de conteúdo exclusivo.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 5
+  }
+ },
+ {
+  "codigo": "2.06.11",
+  "categoria": "digital",
+  "classificacao": "intangivel",
+  "texto": "QUANTAS PESSOAS EM SUA ENTIDADE ESPORTIVA SE DEDICAM EXCLUSIVAMENTE À PRODUÇÃO DE CONTEÚDO?",
+  "explicacao": "Informar o número de colaboradores ou terceirizados dedicados à produção de conteúdo exclusivo.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "tabela",
+   "tabela": "equipeConteudo"
+  }
+ },
+ {
+  "codigo": "2.06.12",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE TOTAL DE VISITANTES NO SITE OFICIAL DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar a quantidade de visitantes totais no site oficial da sua entidade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.5,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,50 por visita no site oficial. Referências de mercado. https://grupoom.com.br/custo-por-visita/#:~:text=CPV%20=%20R$%2010.000%20/%204.000,Ads%2C%20LinkedIn%20Ads%2C%20etc"
+  }
+ },
+ {
+  "codigo": "2.06.13",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE DE SEGUIDORES NO X DO PERFIL OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar a quantidade de seguidores da referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.008,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,01 por seguidor. Escalonado conforme ranking de uso de redes sociais pelos brasileiros: https://www.rdstation.com/blog/marketing/redes-sociais-mais-usadas-no-brasil/"
+  }
+ },
+ {
+  "codigo": "2.06.14",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE TOTAL DE POSTS NO X DO PERFIL OFICIAL DE SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar a quantidade de posts realizada pela sua entidade esportiva na referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de frequência/ritmo em redes sociais"
+  }
+ },
+ {
+  "codigo": "2.06.15",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE TOTAL DE ENGAJAMENTO (COMENTÁRIOS + CURTIDAS) EM POSTS NO X DO PERFIL OFICIAL DE SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar a quantidade de total de curtidas registradas em posts da sua entidade esportiva na referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.08,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,24 por engajamento (custo por engajamento). https://datastone.com.br/blog/2024/11/25/instagram-ads-preco/#:~:text=Qual%20%C3%A9%20o%20pre%C3%A7o%20m%C3%A9dio,funciona%20o%20custo%20por%20clique."
+  }
+ },
+ {
+  "codigo": "2.06.16",
+  "categoria": "digital",
+  "classificacao": "intangivel",
+  "texto": "QUAL A TAXA DE ENGAJAMENTO NO TWITTER RELACIONADO COM A SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar a taxa de engajamento da sua entidade esportiva na referida rede social [((Comentários + Curtidas)/(Seguidores))/(Quantidade de Posts)].",
+  "maximo": 2,
+  "regra": {
+   "tipo": "engajamento"
+  }
+ },
+ {
+  "codigo": "2.06.17",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE DE SEGUIDORES NO INSTAGRAM DO PERFIL OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar a quantidade de seguidores da referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.01,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,01 por seguidor. Escalonado conforme ranking de uso de redes sociais pelos brasileiros: https://www.rdstation.com/blog/marketing/redes-sociais-mais-usadas-no-brasil/"
+  }
+ },
+ {
+  "codigo": "2.06.18",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE TOTAL DE POSTS NO INSTAGRAM DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar a quantidade de posts realizada na referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de frequência/ritmo em redes sociais"
+  }
+ },
+ {
+  "codigo": "2.06.19",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE TOTAL DE ENGAJAMENTO (COMENTÁRIOS + CURTIDAS) NO INSTAGRAM DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar o total de comentários mais curtidas realizada no perfil da entidade esportiva na referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.08,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,24 por engajamento (custo por engajamento). https://datastone.com.br/blog/2024/11/25/instagram-ads-preco/#:~:text=Qual%20%C3%A9%20o%20pre%C3%A7o%20m%C3%A9dio,funciona%20o%20custo%20por%20clique."
+  }
+ },
+ {
+  "codigo": "2.06.20",
+  "categoria": "digital",
+  "classificacao": "intangivel",
+  "texto": "QUAL A TAXA DE ENGAJAMENTO NO INSTAGRAM RELACIONADO COM A SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar a taxa de engajamento da sua entidade esportiva na referida rede social [((Comentários + Curtidas)/(Seguidores))/(Quantidade de Posts)].",
+  "maximo": 2,
+  "regra": {
+   "tipo": "engajamento"
+  }
+ },
+ {
+  "codigo": "2.06.21",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE DE SEGUIDORES NO TIK TOK DO PERFIL OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar a quantidade de seguidores da referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.009,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,01 por seguidor. Escalonado conforme ranking de uso de redes sociais pelos brasileiros: https://www.rdstation.com/blog/marketing/redes-sociais-mais-usadas-no-brasil/"
+  }
+ },
+ {
+  "codigo": "2.06.22",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE TOTAL DE POSTS NO TIK TOK DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar a quantidade de posts realizada na referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de frequência/ritmo em redes sociais"
+  }
+ },
+ {
+  "codigo": "2.06.23",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE TOTAL DE ENGAJAMENTO (COMENTÁRIOS + CURTIDAS) NO TIK TOK DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar o total de comentários mais curtidas realizada no perfil da entidade esportiva na referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.08,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,24 por engajamento (custo por engajamento). https://datastone.com.br/blog/2024/11/25/instagram-ads-preco/#:~:text=Qual%20%C3%A9%20o%20pre%C3%A7o%20m%C3%A9dio,funciona%20o%20custo%20por%20clique."
+  }
+ },
+ {
+  "codigo": "2.06.24",
+  "categoria": "digital",
+  "classificacao": "intangivel",
+  "texto": "QUAL A TAXA DE ENGAJAMENTO NO TIK TOK RELACIONADO COM A SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar a taxa de engajamento da sua entidade esportiva na referida rede social [((Comentários + Curtidas)/(Seguidores))/(Quantidade de Posts)].",
+  "maximo": 2,
+  "regra": {
+   "tipo": "engajamento"
+  }
+ },
+ {
+  "codigo": "2.06.25",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE DE SEGUIDORES NO FACEBOOK DO PERFIL OFICIAL DE SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Informar a quantidade de seguidores da referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.01,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,01 por seguidor. Escalonado conforme ranking de uso de redes sociais pelos brasileiros: https://www.rdstation.com/blog/marketing/redes-sociais-mais-usadas-no-brasil/"
+  }
+ },
+ {
+  "codigo": "2.06.26",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE TOTAL DE POSTS NO FACEBOOK DO PERFIL OFICIAL DE SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar a quantidade de posts realizada pela sua entidade esportiva na referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de frequência/ritmo em redes sociais"
+  }
+ },
+ {
+  "codigo": "2.06.27",
+  "categoria": "digital",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE TOTAL DE ENGAJAMENTO (COMENTÁRIOS + CURTIDAS) NO FACEBOOK DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar o total de comentários mais curtidas realizada no perfil da entidade esportiva na referida rede social.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.08,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,24 por engajamento (custo por engajamento). https://datastone.com.br/blog/2024/11/25/instagram-ads-preco/#:~:text=Qual%20%C3%A9%20o%20pre%C3%A7o%20m%C3%A9dio,funciona%20o%20custo%20por%20clique."
+  }
+ },
+ {
+  "codigo": "2.06.29",
+  "categoria": "digital",
+  "classificacao": "intangivel",
+  "texto": "QUAL A TAXA DE ENGAJAMENTO NO FACEBOOK RELACIONADO COM A SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Informar a taxa de engajamento da sua entidade esportiva na referida rede social [((Comentários + Curtidas)/(Seguidores))/(Quantidade de Posts)].",
+  "maximo": 2,
+  "regra": {
+   "tipo": "engajamento"
+  }
+ },
+ {
+  "codigo": "2.06.30",
+  "categoria": "digital",
+  "classificacao": "intangivel",
+  "texto": "SUA ENTIDADE ESPORTIVA POSSUI MEIO ELETRÔNICO DE ATENDIMENTO PELO WHATSAPP?",
+  "explicacao": "Informar a existência de equipe dedicada e serviço de resposta aos clientes.",
+  "maximo": 2,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 2
+  }
+ },
+ {
+  "codigo": "2.06.31",
+  "categoria": "digital",
+  "classificacao": "intangivel",
+  "texto": "A SUA ENTIDADE ESPORTIVA TEM HISTÓRICO DE PUBLICAÇÃO DE PUBLIPOST DE PATROCINADORES EM REDES SOCIAIS DA ENTIDADE?",
+  "explicacao": "Considerar a publicação de PubliPost em prol de patrocinadores na última temporada.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 4
+  }
+ },
+ {
+  "codigo": "2.06.32",
+  "categoria": "digital",
+  "classificacao": "intangivel",
+  "texto": "A SUA ENTIDADE ESPORTIVA TEM HISTÓRICO DE PUBLICAÇÃO DE VÍDEO CASE DE PATROCINADORES EM REDES SOCIAIS DA ENTIDADE?",
+  "explicacao": "Considerar a publicação de Vídeo Case em prol de patrocinadores na última temporada.",
+  "maximo": 6,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 6
+  }
+ },
+ {
+  "codigo": "2.07.01",
+  "categoria": "premium",
+  "classificacao": "intangivel",
+  "texto": "AS INSTALAÇÕES DE JOGOS OU EVENTOS DA (OU USADAS POR) SUA ENTIDADE ESPORTIVA POSSUI ÁREA DE HOSPITALIDADE?",
+  "explicacao": "Considerar a área de hospitalidade como aquela como lounges ou espaços exclusivos para o recebimento de convidados.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 5
+  }
+ },
+ {
+  "codigo": "2.07.02",
+  "categoria": "premium",
+  "classificacao": "tangivel",
+  "texto": "QUAL É A CAPACIDADE DE PÚBLICO A ÁREA DE HOSPITALIDADE DE INSTALAÇÕES PARA JOGOS OU EVENTOS?",
+  "explicacao": "Considerar a área de hospitalidade como aquela como lounges ou espaços exclusivos para o recebimento de convidados.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 100,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por acesso a área de hospitalidade a convidados da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.07.03",
+  "categoria": "premium",
+  "classificacao": "intangivel",
+  "texto": "AS INSTALAÇÕES DE JOGOS OU EVENTOS DA (OU USADAS POR) SUA ENTIDADE ESPORTIVA POSSUI CAMAROTE PARA CONVIDADOS DE PATROCINADORES?",
+  "explicacao": "Considerar os camarotes que podem ser disponibilizados para os patrocinadores, com visão privilegiada do jogo/evento.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 5
+  }
+ },
+ {
+  "codigo": "2.07.04",
+  "categoria": "premium",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS CAMAROTES PODEM SER DISPONIBILIZADOS PARA PATROCINADORES?",
+  "explicacao": "Considerar os camarotes que podem ser disponibilizados para os patrocinadores, com visão privilegiada do jogo/evento.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 1000,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por disponibilização de camarote da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.07.05",
+  "categoria": "premium",
+  "classificacao": "tangivel",
+  "texto": "QUAL É A CAPACIDADE DE PÚBLICO OS CAMAROTES DE PATROCINADORES DE INSTALAÇÕES PARA JOGOS OU EVENTOS?",
+  "explicacao": "Considerar os camarotes que podem ser disponibilizados para os patrocinadores, com visão privilegiada do jogo/evento.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 200,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por acesso a camarotes da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.07.06",
+  "categoria": "premium",
+  "classificacao": "intangivel",
+  "texto": "QUANTAS PESSOAS EM SUA ENTIDADE ESPORTIVA SE DEDICAM À ÁREA DE RELAÇÕES PÚBLICAS?",
+  "explicacao": "Informar o número de colaboradores ou terceirizados dedicados à serviços de relações públicas.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "faixas",
+   "faixas": [
+    [
+     10,
+     5
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "codigo": "2.07.07",
+  "categoria": "premium",
+  "classificacao": "intangivel",
+  "texto": "AS INSTALAÇÕES DE (OU USADAS POR) SUA ENTIDADE ESPORTIVA POSSUI LOCAL PARA PREPARAÇÃO DE SERVIÇOS DE CATERING?",
+  "explicacao": "Considerar os serviços de alimentação e bebidas para atendimento de áreas de hospitalidade e/ou camarotes.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 5
+  }
+ },
+ {
+  "codigo": "2.07.08",
+  "categoria": "premium",
+  "classificacao": "intangivel",
+  "texto": "AS INSTALAÇÕES DE (OU USADAS POR) SUA ENTIDADE ESPORTIVA POSSUI ESPAÇO EXCLUSIVO PARA RECEBER CONVIDADOS DE PATROCINADORES?",
+  "explicacao": "Considerar assentos premium ou similares, que possuam separação exclusiva e local com boa visibilidade de jogos/evento.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 5
+  }
+ },
+ {
+  "codigo": "2.07.09",
+  "categoria": "premium",
+  "classificacao": "intangivel",
+  "texto": "AS INSTALAÇÕES DE (OU USADAS POR) SUA ENTIDADE ESPORTIVA PODEM SER DISPONIBILIZADAS PARA PATROCINADORES PARA A REALIZAÇÃO DE EVENTOS CORPORATIVOS?",
+  "explicacao": "Considerar a possibilidade de agendamento de instalações para eventos próprios de patrocinadores.",
+  "maximo": 3,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 3
+  }
+ },
+ {
+  "codigo": "2.07.10",
+  "categoria": "premium",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS DIÁRIAS É POSSÍVEL DISPONIBILIZAR AS INSTALAÇÕES PARA EVENTOS DE PATROCINADORES?",
+  "explicacao": "Considerar a possibilidade de agendamento de instalações para eventos próprios de patrocinadores.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 10000,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por disponibilização de espaço da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.07.11",
+  "categoria": "premium",
+  "classificacao": "tangivel",
+  "texto": "QUAL A CAPACIDADE DE ATENDIMENTO DE PÚBLICO EM EVENTOS DE PATROCINADORES NAS INSTALAÇÕES ESPORTIVAS DA SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Considerar a possibilidade de agendamento de instalações para eventos próprios de patrocinadores.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 20,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por evento de patrocinadores em instalações da propriedade esportiva"
+  }
+ },
+ {
+  "codigo": "2.08.01",
+  "categoria": "visibilidade",
+  "classificacao": "intangivel",
+  "texto": "A SUA ENTIDADE ESPORTIVA TEVE JOGOS OU EVENTOS TRANSMITIDOS EM TV ABERTA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": 5,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 5
+  }
+ },
+ {
+  "codigo": "2.08.02",
+  "categoria": "visibilidade",
+  "classificacao": "intangivel",
+  "texto": "QUAL FOI O CANAL DE TV ABERTA EM QUE HOUVE A TRANSMISSÃO DE JOGOS OU EVENTOS DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "tabela",
+   "tabela": "tvAberta"
+  }
+ },
+ {
+  "codigo": "2.08.03",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS TRANSMISSÕES DE JOGOS OU EVENTOS DA SUA ENTIDADE ESPORTIVA EM TV ABERTA OCORRERAM NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 10000,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.5,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo projetado de amplificação da divulgação, com serviços da propriedade esportiva. Taxa de atenção da mídia"
+  }
+ },
+ {
+  "codigo": "2.08.04",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI O TOTAL DE HORAS DE TRANSMISSÃO DE JOGOS DA SUA ENTIDADE ESPORTIVA EM TV ABERTA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "horas",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de quantitativo para informação no projeto"
+  }
+ },
+ {
+  "codigo": "2.08.05",
+  "categoria": "visibilidade",
+  "classificacao": "intangivel",
+  "texto": "QUAL FOI A ABRANGÊNCIA DA TRANSMISSÃO EM TV ABERTA DE JOGOS OU EVENTOS DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": 8,
+  "regra": {
+   "tipo": "tabela",
+   "tabela": "abrangenciaTransmissao"
+  }
+ },
+ {
+  "codigo": "2.08.06",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI A QUANTIDADE TOTAL DE AUDIÊNCIA (TELESPECTADORES) REGISTRADA EM JOGOS OU EVENTOS EM TV ABERTA DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.06,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,06 por visualização. Estimativa com base em valores do mercado publicitário"
+  }
+ },
+ {
+  "codigo": "2.08.07",
+  "categoria": "visibilidade",
+  "classificacao": "intangivel",
+  "texto": "A SUA ENTIDADE ESPORTIVA TEVE JOGOS OU EVENTOS TRANSMITIDOS EM TV FECHADA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": 3,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 3
+  }
+ },
+ {
+  "codigo": "2.08.08",
+  "categoria": "visibilidade",
+  "classificacao": "intangivel",
+  "texto": "QUAL FOI O CANAL DE TV FECHADA EM QUE HOUVE A TRANSMISSÃO DE JOGOS OU EVENTOS DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "tabela",
+   "tabela": "tvFechada"
+  }
+ },
+ {
+  "codigo": "2.08.09",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS TRANSMISSÕES DE JOGOS OU EVENTOS DA SUA ENTIDADE ESPORTIVA EM TV FECHADA OCORRERAM NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 7500,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.5,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo projetado de amplificação da divulgação, com serviços da propriedade esportiva. Taxa de atenção da mídia"
+  }
+ },
+ {
+  "codigo": "2.08.10",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI O TOTAL DE HORAS DE TRANSMISSÃO DE JOGOS DA SUA ENTIDADE ESPORTIVA EM TV FECHADA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "horas",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de quantitativo para informação no projeto"
+  }
+ },
+ {
+  "codigo": "2.08.11",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI A QUANTIDADE TOTAL DE AUDIÊNCIA (TELESPECTADORES) REGISTRADA EM JOGOS OU EVENTOS EM TV FECHADA DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.07,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,07 por visualização. Estimativa com base em valores do mercado publicitário"
+  }
+ },
+ {
+  "codigo": "2.08.12",
+  "categoria": "visibilidade",
+  "classificacao": "intangivel",
+  "texto": "A SUA ENTIDADE ESPORTIVA TEVE JOGOS OU EVENTOS TRANSMITIDOS EM STREAMING NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": 2,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 2
+  }
+ },
+ {
+  "codigo": "2.08.13",
+  "categoria": "visibilidade",
+  "classificacao": "intangivel",
+  "texto": "QUAL FOI O CANAL DE STREAMING EM QUE HOUVE A TRANSMISSÃO DE JOGOS OU EVENTOS DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": 4,
+  "regra": {
+   "tipo": "tabela",
+   "tabela": "streaming"
+  }
+ },
+ {
+  "codigo": "2.08.14",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS TRANSMISSÕES DE JOGOS OU EVENTOS DA SUA ENTIDADE ESPORTIVA EM STREAMING OCORRERAM NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "acoes",
+  "idvp": {
+   "base": 5000,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0.2,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral, mais 20% caso o projeto possibilite investimento por meio de lei de incentivo",
+   "justificativa": "Cálculo projetado de amplificação da divulgação, com serviços da propriedade esportiva. Taxa de atenção da mídia"
+  }
+ },
+ {
+  "codigo": "2.08.15",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI O TOTAL DE HORAS DE TRANSMISSÃO DE JOGOS DA SUA ENTIDADE ESPORTIVA EM STREAMING NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "horas",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de quantitativo para informação no projeto"
+  }
+ },
+ {
+  "codigo": "2.08.16",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI A QUANTIDADE TOTAL DE AUDIÊNCIA (TELESPECTADORES) REGISTRADA EM JOGOS OU EVENTOS EM STREAMING DA SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as transmissões ao vivo de jogos ou eventos da ou com participação da sua entidade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 0.05,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Base referencial de R$ 0,05 por visualização. Piso de pagamento de publicidade no YouTube"
+  }
+ },
+ {
+  "codigo": "2.08.17",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUAL FOI O VALOR DE RETORNO DE MÍDIA EM REPORTAGENS EM MÍDIA TRADICIONAL E INTERNET ASSOCIADAS À SUA ENTIDADE ESPORTIVA?",
+  "explicacao": "Considerar apenas as reportagens identificadas em serviços de clipagem.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "reais",
+  "idvp": {
+   "base": 0.02,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID de 2% sobre o valor de retorno de mídia",
+   "justificativa": "Cálculo projetado como referência do que impacta em patrocinadores a partir de reportagens em geral"
+  }
+ },
+ {
+  "codigo": "2.08.18",
+  "categoria": "visibilidade",
+  "classificacao": "intangivel",
+  "texto": "REALIZOU PESQUISA DE ASSOCIAÇÃO DE MARCAS PATROCINADORAS À SUA ENTIDADE ESPORTIVA NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar as pesquisas com base de dados de fãs e praticantes vinculadas à sua entidade esportiva.",
+  "maximo": 3,
+  "regra": {
+   "tipo": "simNao",
+   "pontos": 3
+  }
+ },
+ {
+  "codigo": "2.08.19",
+  "categoria": "visibilidade",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS CAMISAS COM MARCA DE PATROCINADORES DA SUA ENTIDADE ESPORTIVA FORAM VENDIDAS NA ÚLTIMA TEMPORADA?",
+  "explicacao": "Considerar a quantidade de camisas vendidas com a marca de patrocinadores da última temporada.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "pessoas",
+  "idvp": {
+   "base": 10,
+   "multiplicaIndiceGeral": true,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado por 3 vezes o percentual da nota do intangível Geral",
+   "justificativa": "Cálculo estimado por pessoa com a marca de patrocinadores"
+  }
+ },
+ {
+  "codigo": "2.09.01",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS MARCAS DE PATROCINADORES NO UNIFORME DE COMPETIÇÃO SERÁ POSSÍVEL DISPONIBILIZAR?",
+  "explicacao": "Informar o número total de marcas de patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de quantitativo para informação no projeto"
+  }
+ },
+ {
+  "codigo": "2.09.02",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS MARCAS DE PATROCINADORES NO UNIFORME DE PASSEIO SERÁ POSSÍVEL DISPONIBILIZAR?",
+  "explicacao": "Informar o número total de marcas de patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de quantitativo para informação no projeto"
+  }
+ },
+ {
+  "codigo": "2.09.03",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS MARCAS DE PATROCINADORES NO UNIFORME DE TREINO SERÁ POSSÍVEL DISPONIBILIZAR?",
+  "explicacao": "Informar o número total de marcas de patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de quantitativo para informação no projeto"
+  }
+ },
+ {
+  "codigo": "2.09.04",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PLACAS PARA MARCAS DE PATROCINADORES SERÁ POSSÍVEL INCLUIR EM LOCAL DE TREINAMENTO?",
+  "explicacao": "Informar o número total de marcas de patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de quantitativo para informação no projeto"
+  }
+ },
+ {
+  "codigo": "2.09.05",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS MARCAS DE PATROCINADORES NO BACKDROP DE ENTREVISTAS SERÁ POSSÍVEL DISPONIBILIZAR?",
+  "explicacao": "Informar o número total de marcas de patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de quantitativo para informação no projeto"
+  }
+ },
+ {
+  "codigo": "2.09.06",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PLACAS PARA MARCAS DE PATROCINADORES SERÁ POSSÍVEL INCLUIR EM LOCAL DE COMPETIÇÃO - PRÓXIMO AO CAMPO/QUADRA/PISTA/PISCINA?",
+  "explicacao": "Informar o número total de marcas de patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info",
+  "idvp": {
+   "base": 1,
+   "multiplicaIndiceGeral": false,
+   "bonusLeiIncentivo": 0,
+   "memoria": "ID multiplicado pela quantidade de ações (sem valor)",
+   "justificativa": "Identificação de quantitativo para informação no projeto"
+  }
+ },
+ {
+  "codigo": "2.09.07",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS PLACAS PARA MARCAS DE PATROCINADORES SERÁ POSSÍVEL INCLUIR EM LOCAL DE COMPETIÇÃO - ACIMA, EM TESTEIRA DE ARQUIBANCADA OU EQUIVALENTE?",
+  "explicacao": "Informar o número total de marcas de patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info"
+ },
+ {
+  "codigo": "2.09.08",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS ADESIVOS OU PRISMAS DE QUADRA/CAMPO/PISCINA/PISTA PARA MARCAS DE PATROCINADORES SERÁ POSSÍVEL INCLUIR EM LOCAL DE COMPETIÇÃO?",
+  "explicacao": "Informar o número total de marcas de patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info"
+ },
+ {
+  "codigo": "2.09.09",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUANTAS MARCAS DE PATROCINADORES ESPECIALIZADOS SERÁ POSSÍVEL INCLUIR EM EQUIPAMENTOS DE COMPETIÇÃO - RELÓGIO, TRAVE, REDE, POSTE, MACA, CASAMATA, RODO ETC.?",
+  "explicacao": "Informar o número total de marcas de patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info"
+ },
+ {
+  "codigo": "2.09.10",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUANTOS ESTANDES PARA PATROCINADORES É POSSÍVEL DISPONIBILIZAR NO RECINTO ESPORTIVO EM DIAS DE EVENTO OU JOGOS?",
+  "explicacao": "Informar o número total de marcas de patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info"
+ },
+ {
+  "codigo": "2.09.11",
+  "categoria": "propriedades",
+  "classificacao": "tangivel",
+  "texto": "QUAL A QUANTIDADE DE DIÁRIAS DE ATLETAS, TREINADOR OU DIRIGENTE É POSSÍVEL DISPONIBILIZAR PARA AÇÕES DE PATROCINADORES?",
+  "explicacao": "Informar o número total de diárias para patrocinadores que poderá ser incluído em contrapartida pela relação com a propriedade esportiva.",
+  "maximo": null,
+  "regra": {
+   "tipo": "quantidade"
+  },
+  "unidade": "info"
+ }
+]
