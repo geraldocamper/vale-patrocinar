@@ -12,6 +12,18 @@ import type { Ativo, Objetivo, Publico } from "./listas";
 
 export type TipoCruzado = "Incentivo ao ecossistema" | "Negócio direto" | "Inserção da marca";
 
+/**
+ * Porte do mercado onde a empresa atua (pela régua de abrangência):
+ * local = níveis 1 a 3 (até uma metrópole); regional = 4 e 5 (um ou mais estados); nacional = 6 em diante.
+ */
+export type Porte = "local" | "regional" | "nacional";
+export const PORTES: Porte[] = ["local", "regional", "nacional"];
+export const NOME_PORTE: Record<Porte, string> = {
+  local: "local",
+  regional: "estadual ou regional",
+  nacional: "nacional ou internacional",
+};
+
 export interface IdeiaCruzada {
   id: string;
   ativo: Ativo;
@@ -22,6 +34,8 @@ export interface IdeiaCruzada {
   objetivos: Objetivo[];
   /** Como medir. */
   indicador: string;
+  /** Portes de empresa para os quais a ideia é viável. */
+  portes: Porte[];
 }
 
 const I = (
@@ -32,13 +46,13 @@ const I = (
   titulo: string,
   objetivos: Objetivo[],
   indicador: string,
-): IdeiaCruzada => ({ id, ativo, publico, tipo, titulo, objetivos, indicador });
+): Omit<IdeiaCruzada, "portes"> => ({ id, ativo, publico, tipo, titulo, objetivos, indicador });
 
 const INC: TipoCruzado = "Incentivo ao ecossistema";
 const NEG: TipoCruzado = "Negócio direto";
 const INS: TipoCruzado = "Inserção da marca";
 
-export const IDEIAS: IdeiaCruzada[] = [
+const BASE: Omit<IdeiaCruzada, "portes">[] = [
   // Crédito e financiamento
   I(
     "credito-rede",
@@ -433,4 +447,75 @@ export const IDEIAS: IdeiaCruzada[] = [
     ["esg", "endomarketing"],
     "Atletas atendidos",
   ),
+  // Ideias de mercado local
+  I(
+    "var-desconto",
+    "varejo",
+    "fas",
+    NEG,
+    "Desconto nas lojas da marca para sócios, alunos e torcedores cadastrados",
+    ["receitas", "comunidade"],
+    "Vendas com o desconto e cadastros novos",
+  ),
+  I(
+    "var-ingressos",
+    "varejo",
+    "eventos",
+    NEG,
+    "Venda de ingressos e inscrições nas lojas da marca, levando o público ao ponto de venda",
+    ["receitas", "comunidade", "mercados"],
+    "Fluxo nas lojas e ingressos vendidos",
+  ),
+  I(
+    "credito-entorno",
+    "credito",
+    "comunidade",
+    INC,
+    "Microcrédito para comerciantes do entorno do local de jogos e treinos",
+    ["esg", "receitas", "mercados"],
+    "Comerciantes atendidos e volume concedido",
+  ),
+  I(
+    "mid-local",
+    "midia",
+    "fas",
+    INS,
+    "Programa na rádio, TV ou portal local com a agenda e os bastidores do patrocinado",
+    ["visibilidade", "digital", "comunidade"],
+    "Audiência do programa",
+  ),
+  // Ideia que pede escala
+  I(
+    "ges-selo",
+    "gestao",
+    "rede",
+    INC,
+    "Selo da marca para clubes da rede que cumprirem metas de gestão, com prêmio aos melhores",
+    ["esg", "mercados", "visibilidade"],
+    "Clubes certificados",
+  ),
 ];
+
+/**
+ * Ideias que pedem escala (emissão de cartão, produção licenciada, distribuição para uma rede de clubes,
+ * tecnologia própria): só fazem sentido para empresas que atuam além do mercado local.
+ */
+const PEDEM_ESCALA = new Set([
+  "pag-fas",
+  "mat-fas",
+  "mat-rede",
+  "mob-rede",
+  "tec-eventos",
+  "tec-fas",
+  "tec-atletas",
+  "tec-rede",
+  "mid-rede",
+  "ges-selo",
+]);
+/** Ideias de alcance local: para empresas nacionais, a mídia própria já cobre esse papel. */
+const SO_LOCAIS = new Set(["mid-local"]);
+
+export const IDEIAS: IdeiaCruzada[] = BASE.map((i) => ({
+  ...i,
+  portes: PEDEM_ESCALA.has(i.id) ? ["regional", "nacional"] : SO_LOCAIS.has(i.id) ? ["local", "regional"] : [...PORTES],
+}));

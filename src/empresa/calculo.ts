@@ -1,6 +1,6 @@
 import { numero } from "@/motor";
 import { nivelAbrangencia } from "@/lib/mercados";
-import { IDEIAS, type IdeiaCruzada } from "./cruzados";
+import { IDEIAS, type IdeiaCruzada, type Porte } from "./cruzados";
 import { COORDENADAS, CONTRAPARTIDAS, type Ativo, type Objetivo, type Publico } from "./listas";
 
 /**
@@ -325,18 +325,33 @@ export interface IdeiaAvaliada extends IdeiaCruzada {
   relevancia: number;
   /** Fatores da marca que a ideia atende. */
   atende: Objetivo[];
+  /** A ideia é viável para o porte do mercado onde a empresa atua (true se o porte não foi informado). */
+  doPorte: boolean;
 }
 
-/** Ideias de investimento cruzado para uma proposta: ativos da empresa × públicos do patrocinado. */
+/** Porte da empresa pela abrangência de onde atua hoje: 1 a 3 local, 4 e 5 regional, 6 ou mais nacional. */
+export function porteDaEmpresa(e: Empresa): Porte | null {
+  const n = nivelAbrangencia(e.mercado);
+  return n === 0 ? null : n <= 3 ? "local" : n <= 5 ? "regional" : "nacional";
+}
+
+/**
+ * Ideias de investimento cruzado para uma proposta: o que a empresa oferece (ligado ao setor) × públicos
+ * do patrocinado, com o porte do mercado da empresa. Ordem: viáveis para o porte, depois relevância.
+ */
 export function ideiasCruzadas(e: Empresa, p: Proposta): IdeiaAvaliada[] {
   const pesos = pesosROC(e.objetivos.length);
+  const porte = porteDaEmpresa(e);
   return IDEIAS.filter((i) => e.ativos.includes(i.ativo) && p.publicos.includes(i.publico))
     .map((i) => {
       const atende = e.objetivos.filter((o) => i.objetivos.includes(o));
       const relevancia = e.objetivos.reduce((s, o, k) => s + (i.objetivos.includes(o) ? pesos[k] : 0), 0);
-      return { ...i, atende, relevancia };
+      return { ...i, atende, relevancia, doPorte: porte === null || i.portes.includes(porte) };
     })
-    .sort((a, b) => b.relevancia - a.relevancia || a.titulo.localeCompare(b.titulo));
+    .sort(
+      (a, b) =>
+        Number(b.doPorte) - Number(a.doPorte) || b.relevancia - a.relevancia || a.titulo.localeCompare(b.titulo),
+    );
 }
 
 /** Contrapartidas válidas para o fator (descarta as que não existem na lista). */

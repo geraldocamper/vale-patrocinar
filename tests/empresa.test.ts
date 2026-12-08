@@ -9,13 +9,14 @@ import {
   ideiasCruzadas,
   notaTerritorio,
   pesosROC,
+  porteDaEmpresa,
   posicaoEstrategica,
   quadranteEstrategico,
   ranking,
   type Empresa,
 } from "../src/empresa/calculo";
 import { IDEIAS } from "../src/empresa/cruzados";
-import { ATIVOS, CONTRAPARTIDAS, OBJETIVOS, PUBLICOS } from "../src/empresa/listas";
+import { ATIVOS, CONTRAPARTIDAS, OBJETIVOS, PUBLICOS, type Publico } from "../src/empresa/listas";
 import { propostaDoPlano, propostasDeExemplo } from "../src/empresa/propostas";
 import { PERFIL_VAZIO } from "../src/jornada/telas";
 import { NIVEIS_ABRANGENCIA, nivelAbrangencia } from "../src/lib/mercados";
@@ -133,6 +134,27 @@ describe("investimentos cruzados", () => {
     expect(ideias[0].id).toBe("pag-fas"); // comunidade (1.º) e digital (2.º)
   });
 
+  it("adapta ao porte do mercado da empresa: escala para quem atua além do local", () => {
+    const proposta = { ...liga, publicos: ["fas", "rede", "eventos"] as Publico[] };
+    const local = ideiasCruzadas(
+      { ...empresa, mercado: "Local: Mercados Médios", ativos: ["pagamentos", "midia"] },
+      proposta,
+    );
+    const nacional = ideiasCruzadas({ ...empresa, mercado: "Nacional", ativos: ["pagamentos", "midia"] }, proposta);
+    const doPorte = (l: typeof local, id: string) => l.find((i) => i.id === id)?.doPorte;
+    expect(porteDaEmpresa({ ...empresa, mercado: "Local: Mercados Grandes" })).toBe("local");
+    expect(porteDaEmpresa({ ...empresa, mercado: "Regional" })).toBe("regional");
+    expect(porteDaEmpresa({ ...empresa, mercado: "Global" })).toBe("nacional");
+    expect(porteDaEmpresa({ ...empresa, mercado: "" })).toBeNull();
+    expect(doPorte(local, "pag-fas")).toBe(false); // cartão com a marca do patrocinado pede escala
+    expect(doPorte(nacional, "pag-fas")).toBe(true);
+    expect(doPorte(local, "mid-local")).toBe(true);
+    expect(doPorte(nacional, "mid-local")).toBe(false);
+    // as viáveis vêm antes das de outro porte
+    const primeiraFora = local.findIndex((i) => !i.doPorte);
+    expect(local.slice(primeiraFora).every((i) => !i.doPorte)).toBe(true);
+  });
+
   it("as ideias usam só ativos, públicos e fatores conhecidos, sem repetir id", () => {
     const ids = new Set(IDEIAS.map((i) => i.id));
     expect(ids.size).toBe(IDEIAS.length);
@@ -140,6 +162,7 @@ describe("investimentos cruzados", () => {
       expect(ATIVOS).toContain(i.ativo);
       expect(PUBLICOS).toContain(i.publico);
       for (const o of i.objetivos) expect(OBJETIVOS).toContain(o);
+      expect(i.portes.length).toBeGreaterThan(0);
     }
   });
 });

@@ -99,6 +99,11 @@ pesos por preços hedônicos contra contratos reais; comprovação das respostas
    - Investimentos cruzados (`src/empresa/cruzados.ts`): ativos da empresa × públicos do patrocinado,
      em ordem de relevância para os fatores da marca; modelo do slide "Empreendedor Feito de Futuro"
      (Itaú, 2024) e valor compartilhado (Porter e Kramer, 2011).
+     Desde 08/12, também pelo porte do mercado onde a empresa atua (local = níveis 1 a 3; estadual ou
+     regional = 4 e 5; nacional ou mais = 6 a 10): ideias que pedem escala (cartão com a marca do
+     patrocinado, produto licenciado, rede de clubes, tecnologia própria) saem da lista principal de
+     empresas locais; o programa em mídia local sai da de empresas nacionais. 48 ideias, em revisão pelo
+     autor na planilha de validação.
    - Aprovados pelo autor em 08/12/2026: pesos ROC pela ordem dos fatores, regra de território,
      aceitação por 4 perguntas Sim/Em parte/Não (uma única empresa, no lugar das respostas de 80
      singulares da Unimed), corte 5 dos quadrantes, régua única de 10 níveis nos dois lados e

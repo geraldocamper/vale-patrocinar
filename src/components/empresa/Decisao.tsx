@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { numero, OPCOES_V2 } from "@/motor";
 import { inteiro, percentual, reais, reaisCentavos } from "@/lib/formato";
-import { NIVEIS_ABRANGENCIA } from "@/lib/mercados";
+import { NIVEIS_ABRANGENCIA, nivelAbrangencia } from "@/lib/mercados";
+import { NOME_PORTE } from "@/empresa/cruzados";
 import {
   ACAO_QUADRANTE,
   comoInvestir,
   ideiasCruzadas,
+  porteDaEmpresa,
   ranking,
   type Avaliacao,
   type Empresa,
@@ -601,18 +603,43 @@ function Cruzados({ a, e }: { a: Avaliacao; e: Empresa }) {
       </div>
     </li>
   );
-  const uteis = ideias.filter((i) => i.relevancia > 0);
-  const outras = ideias.filter((i) => i.relevancia === 0);
+  const porte = porteDaEmpresa(e);
+  const viaveis = ideias.filter((i) => i.doPorte);
+  const uteis = viaveis.filter((i) => i.relevancia > 0);
+  const outras = viaveis.filter((i) => i.relevancia === 0);
+  const deOutroPorte = ideias.filter((i) => !i.doPorte);
+  const alemDoMercado =
+    nivelAbrangencia(p.abrangencia) > nivelAbrangencia(e.mercado) && nivelAbrangencia(e.mercado) > 0;
+  const grupo = (titulo: string, lista: typeof ideias) =>
+    lista.length > 0 && (
+      <details className="rounded-xl border border-dashed border-neutral-300 p-4 dark:border-neutral-700">
+        <summary className="cursor-pointer text-sm font-medium">{titulo}</summary>
+        <ul className="mt-3 space-y-3">{lista.map(item)}</ul>
+      </details>
+    );
   return (
     <div className="space-y-3">
-      <ul className="space-y-3">{(uteis.length ? uteis : outras).map(item)}</ul>
-      {uteis.length > 0 && outras.length > 0 && (
-        <details className="rounded-xl border border-dashed border-neutral-300 p-4 dark:border-neutral-700">
-          <summary className="cursor-pointer text-sm font-medium">
-            Outras {outras.length} ideias, que não ajudam diretamente nos fatores escolhidos
-          </summary>
-          <ul className="mt-3 space-y-3">{outras.map(item)}</ul>
-        </details>
+      <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        Ideias ajustadas ao que a empresa oferece ({e.ativos.map((x) => NOME_ATIVO[x].toLowerCase()).join(", ")})
+        {porte ? ` e ao porte do mercado onde ela atua (${NOME_PORTE[porte]})` : ""}.
+        {alemDoMercado &&
+          " A proposta chega além de onde a marca atua: aplique as ideias nas cidades e estados onde a marca já está, ou use-as para abrir mercado."}
+      </p>
+      {uteis.length > 0 || outras.length > 0 ? (
+        <ul className="space-y-3">{(uteis.length ? uteis : outras).map(item)}</ul>
+      ) : (
+        <p className="text-sm">Nenhuma ideia viável para o porte da empresa com os públicos desta proposta.</p>
+      )}
+      {uteis.length > 0 &&
+        grupo(
+          outras.length === 1
+            ? "Outra ideia, que não ajuda diretamente nos fatores escolhidos"
+            : `Outras ${outras.length} ideias, que não ajudam diretamente nos fatores escolhidos`,
+          outras,
+        )}
+      {grupo(
+        `${deOutroPorte.length} ${deOutroPorte.length === 1 ? "ideia pensada" : "ideias pensadas"} para empresas de outro porte de mercado`,
+        deOutroPorte,
       )}
     </div>
   );
