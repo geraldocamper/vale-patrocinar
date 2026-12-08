@@ -73,14 +73,14 @@ CBBS R$ 892.227 (−3,9 %), CBSquash R$ 265.028 (+9,6 %).
 Próximos passos: recalibração anual dos preços com fontes primárias; teste do multiplicador 3 e dos
 pesos por preços hedônicos contra contratos reais; comprovação das respostas de maior peso.
 
-### Decisões de 07/12/2026: tamanhos de mercado e lado da empresa
+### Decisões de 07/12/2026: tamanhos de mercado e lado da empresa (aprovadas em 08/12/2026)
 
 1. **Tamanhos de mercado** (`src/lib/mercados.ts`). Cortes do autor, registrados como comentários
    na lista "Abrangência" do questionário de 02/05/2023: Mercados Menores até 250 mil habitantes;
    Médios de 250 mil a 900 mil; Grandes acima de 900 mil ou região metropolitana de metrópole;
    Estadual = vários mercados locais de um estado; Regional = mais de um estado (até 5); Nacional =
    mais de 5 estados de regiões diferentes; Internacional Restrito 2 a 4 países, Regional 5 a 74,
-   Amplo 75 ou mais; Global = todos os continentes (definição proposta, o comentário estava vazio).
+   Amplo 75 ou mais; Global = todos os continentes (o comentário estava vazio; definição aprovada em 08/12/2026).
    IBGE, Censo 2022: 5.454 municípios até 250 mil (58,1 % da população), 100 entre 250 mil e 900 mil
    (21,5 %), 16 acima de 900 mil (20,4 %), dos quais 13 são o centro de uma das 15 metrópoles do
    REGIC 2018; as 15 metrópoles são as 15 praças de audiência de TV da tabela de transmissão.
@@ -99,8 +99,10 @@ pesos por preços hedônicos contra contratos reais; comprovação das respostas
    - Investimentos cruzados (`src/empresa/cruzados.ts`): ativos da empresa × públicos do patrocinado,
      em ordem de relevância para os fatores da marca; modelo do slide "Empreendedor Feito de Futuro"
      (Itaú, 2024) e valor compartilhado (Porter e Kramer, 2011).
-   - A validar com o autor: pesos ROC, regra de território, corte 5 dos quadrantes e as 4 perguntas
-     de aceitação para uma única empresa (na Unimed eram respostas de 80 singulares).
+   - Aprovados pelo autor em 08/12/2026: pesos ROC pela ordem dos fatores, regra de território,
+     aceitação por 4 perguntas Sim/Em parte/Não (uma única empresa, no lugar das respostas de 80
+     singulares da Unimed), corte 5 dos quadrantes, régua única de 10 níveis nos dois lados e
+     Global = todos os continentes.
 
 ## Referências
 

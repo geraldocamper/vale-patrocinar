@@ -10,6 +10,7 @@ import { COORDENADAS, CONTRAPARTIDAS, type Ativo, type Objetivo, type Publico } 
  *   Afinidade (eixo x) = (2 × estratégia + atributos + público + território) ÷ 5 − 0,5 × rejeição
  *   Aceitação (eixo y) = aceitação − rejeição
  * e o mapa estratégico da apresentação ao Itaú (2024): a posição da marca é a média dos fatores escolhidos.
+ * Pesos ROC, regra de território, aceitação por 4 perguntas e corte 5: aprovados pelo autor em 08/12/2026.
  */
 
 /** Respostas da empresa. Entre parênteses, as perguntas do questionário de 2023. */

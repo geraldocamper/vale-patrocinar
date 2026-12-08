@@ -6,6 +6,7 @@
  *  - Censo Demográfico 2022, municípios por faixa de população;
  *  - REGIC 2018 (Regiões de Influência das Cidades): 15 metrópoles, 97 capitais regionais.
  * As faixas definem como o detentor e a empresa se classificam; não mudam o cálculo (nível 1 a 10).
+ * Definições aprovadas pelo autor em 08/12/2026 (inclusive "Global = todos os continentes").
  */
 
 export interface NivelAbrangencia {
